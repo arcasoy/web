@@ -119,8 +119,8 @@ const HomePage = forwardRef((props, ref) => {
             style={{ aspectRatio: "1 / 1" }}
           ></StyledHeadshot>
           <h4>
-            I'm passionate about optimizing systems, automated processes, and
-            project-based learning.
+            I'm passionate about Web3D, automating processes, and project-based
+            learning.
           </h4>
           <StyledLearnMoreDiv
             id="learn-more-content"
@@ -132,21 +132,13 @@ const HomePage = forwardRef((props, ref) => {
               Thank you for viewing my portfolio! I graduated from Northeastern
               University in 2021 with degrees in Mechanical Engineering (B.S.) &
               Engineering Management (M.S.). I currently live in Cambridge, MA
-              while working as a software engineer for Dover Corporation in the
-              3D Platform group. <br /> <br />I chose to study mechanical
-              engineering because of it's wide range of applications, skills,
-              and tools that have equipt me to problem solve in any scenario,
-              from medical devices to fitness equipment to automated test and
-              manufacturing equipment. My background in provides me with the
-              skill set to develop, automate, and validate new and existing
-              products, working best at the intersection of the physical and
-              digital world. <br /> <br />
-              As I've widened my breadth of skills throughout my career, I've
-              also deepened my skillset in software, honing in on 3D web
-              development. My goal is to continue to sharpen my software skills
-              and apply my unique background to as many exciting challenges as
-              possible. <br />
-              <br />
+              while working as a software engineer for Dover Corporation on the
+              3D Platform team. <br /> <br />
+              I specialize in the architecture and development of Web3D
+              applications. I love that, by utilizing my mechanical engineering
+              background, I get to build highly scalable products that excite
+              end users beyond the standard web page.
+              <br /> <br />
               When I'm not working, I enjoy weightlifting, cycling, cooking,
               electronic music, snowboarding, and taking on personal projects to
               learn more! Drop me a line if you have any exciting projects you'd

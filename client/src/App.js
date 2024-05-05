@@ -23,6 +23,7 @@ import Footer from "./components/Footer";
 //Import context
 import { GlobalStateContext } from "./context/globalState";
 import FootStretcherPage from "./pages/FootStretcherPage";
+import DoverPage from "./pages/DoverPage";
 
 function App() {
   const [scrollDynamicOffset, setScrollDynamicOffset] = useState(0);
@@ -45,6 +46,7 @@ function App() {
             <Route path="/portfolio" element={<PortfolioSitePage />} />
             <Route path="/x" element={<XLogoPage />} />
             <Route path="/three" element={<ThreePage />} />
+            <Route path="/dover" element={<DoverPage />} />
           </Routes>
         </BrowserRouter>
         <Footer />

@@ -23,6 +23,7 @@ import Footer from "./components/Footer";
 //Import context
 import { GlobalStateContext } from "./context/globalState";
 import FootStretcherPage from "./pages/FootStretcherPage";
+import { NewFolio } from "./pages/NewFolio";
 
 function App() {
   const [scrollDynamicOffset, setScrollDynamicOffset] = useState<number>(0);
@@ -35,6 +36,7 @@ function App() {
         <BrowserRouter>
           <Navbar />
           <Routes>
+            <Route path="/newFolio" element={<NewFolio />} />
             <Route path="/" element={<HomePage />} />
             <Route path="/social-tracker" element={<SocialTrackerPage />} />
             <Route path="/tds-web-dev" element={<TDSPage />} />

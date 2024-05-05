@@ -1,4 +1,14 @@
 {
+  "Dover": {
+    "category": "software",
+    "title": "Dover Projects",
+    "skills": ["glTF", "AWS", "RollUp", "TypeScript"],
+    "image": {
+      "src": "portfolioItems/Dover/DoverCorpLogo.png",
+      "alt": "Dover Logo"
+    },
+    "path": "/dover"
+  },
   "Portfolio": {
     "category": "software",
     "title": "Portfolio Website",
