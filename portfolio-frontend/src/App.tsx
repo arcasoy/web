@@ -15,8 +15,8 @@ function App() {
         <Canvas>
           <ScrollControls pages={20}>
             {/* <Environment background={true} files="./hdr.hdr" /> */}
-            <OfficeModel />
             <Bounds margin={1}>
+              {/* <OfficeModel /> */}
               <WoodenBall />
               <CameraController />
             </Bounds>

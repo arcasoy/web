@@ -1,16 +1,14 @@
 import create from "zustand";
 
 interface IScrollState {
-  scrollState: number;
-  incrementScrollState: () => void;
+  scrollStep: number;
+  setScrollState: (newScrollState: number) => void;
 }
 
-const ScrollState = create<IScrollState>()((set) => ({
-  scrollState: 0,
-  increaseScrollState: () =>
-    set((state) => ({
-      scrollState: state.scrollState + 1,
-    })),
+const ScrollState = create<IScrollState>((set) => ({
+  scrollStep: 0,
+  setScrollState: (newScrollState) =>
+    set(() => ({ scrollStep: newScrollState })),
 }));
 
 export default ScrollState;
