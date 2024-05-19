@@ -4,9 +4,9 @@ import {
   useProgress,
   useScroll,
 } from "@react-three/drei";
-import { useControls } from "leva";
-import { useEffect, useState, useCallback } from "react";
-import ScrollState from "../state/ScrollState";
+// import { useControls } from "leva";
+import { useEffect, useState, useCallback, useRef } from "react";
+// import ScrollState from "../state/ScrollState";
 
 const CameraController = () => {
   // const { attachCamera, motionPathDebug } = useControls({
@@ -14,39 +14,40 @@ const CameraController = () => {
   //   motionPathDebug: false,
   // });
 
-  const scroll = useScroll();
-  const { /*scrollStep,*/ setScrollState } = ScrollState();
+  const OrbitControlsRef = useRef(null);
 
-  const pollScrollProvider = useCallback(() => {
-    const scrollSteps = 4;
-    const scrollStepWidth = 1 / scrollSteps;
-    const newScrollStep = Math.floor(scroll.offset / scrollStepWidth);
-    // Seems like inside the setTimeout loop the scrollStep doesn't get updated.
-    // Optimize this later if I can get events emitted from scroll.offset
-    // console.log(scrollStep, newScrollStep)
-    setScrollState(newScrollStep);
+  // const scroll = useScroll();
+  // const { /*scrollStep,*/ setScrollState } = ScrollState();
 
-    setTimeout(() => {
-      pollScrollProvider();
-    }, 250);
-  }, [scroll, setScrollState]);
+  // const pollScrollProvider = useCallback(() => {
+  //   const scrollSteps = 4;
+  //   const scrollStepWidth = 1 / scrollSteps;
+  //   const newScrollStep = Math.floor(scroll.offset / scrollStepWidth);
+  //   // Seems like inside the setTimeout loop the scrollStep doesn't get updated.
+  //   // Optimize this later if I can get events emitted from scroll.offset
+  //   // console.log(scrollStep, newScrollStep)
+  //   setScrollState(newScrollStep);
 
-  const [boundsInitialized, setBoundsInitialized] = useState<boolean>(false);
+  //   setTimeout(() => {
+  //     pollScrollProvider();
+  //   }, 250);
+  // }, [scroll, setScrollState]);
 
-  const bounds = useBounds();
+  // const [boundsInitialized, setBoundsInitialized] = useState<boolean>(false);
 
-  const progress = useProgress();
+  // const progress = useProgress();
 
-  useEffect(() => {
-    console.log(progress);
-    if (bounds && !boundsInitialized) {
-      bounds.refresh().clip().fit();
-      setBoundsInitialized(true);
-      pollScrollProvider();
-    }
-  }, [progress.loaded, bounds, boundsInitialized, pollScrollProvider]);
+  // useEffect(() => {
+  //   // console.log(progress);
+  //   if (bounds) {
+  //     console.log("bounding");
+  //     bounds.refresh().clip().fit();
+  //     // setBoundsInitialized(true);
+  //     // pollScrollProvider();
+  //   }
+  // }, [bounds]);
 
-  return <>{<OrbitControls />}</>;
+  return <>{/* <OrbitControls ref={OrbitControlsRef} /> */}</>;
 };
 
 export default CameraController;

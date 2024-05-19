@@ -1,5 +1,10 @@
 //Import packages
-import { Bounds, ScrollControls } from "@react-three/drei";
+import {
+  Bounds,
+  OrbitControls,
+  ScrollControls,
+  Stage,
+} from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 
@@ -13,13 +18,14 @@ function App() {
     <div className="App">
       <Suspense fallback={null}>
         <Canvas>
+          <color attach={"background"} args={["skyblue"]} />
+          <OrbitControls enablePan={false} />
           <ScrollControls pages={20}>
-            {/* <Environment background={true} files="./hdr.hdr" /> */}
-            <Bounds margin={1}>
+            <Stage>
               <OfficeModel />
               <WoodenBall />
               <CameraController />
-            </Bounds>
+            </Stage>
           </ScrollControls>
           <ambientLight intensity={1} />
         </Canvas>

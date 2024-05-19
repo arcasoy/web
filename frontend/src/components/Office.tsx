@@ -3,7 +3,12 @@ import { useGLTF } from "@react-three/drei";
 const OfficeModel = () => {
   const { scene } = useGLTF("./office.glb");
 
-  return <primitive object={scene} position={[0, -0.776, 0]} />;
+  console.log(scene);
+
+  // @ts-expect-error since globalScene isn't part of the default type of window
+  window.globalScene = scene;
+
+  return <primitive object={scene} />;
 };
 
 export default OfficeModel;
