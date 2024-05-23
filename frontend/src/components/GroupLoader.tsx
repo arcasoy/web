@@ -1,10 +1,47 @@
+import { Group, Mesh } from "three";
+import MeshLoader from "./MeshLoader";
+import { Select } from "@react-three/postprocessing";
+import { selectableObjects } from "../data/selectableObjects";
+import WebPage from "./WebPage";
+import SelectedObjectState from "../state/SelectedObjectState";
+import { handleObjectClick } from "../utils/ThreeDHandlers";
+
 interface IGroupLoader {
-  data: any;
+  groupData: Group;
 }
 
-const GroupLoader = ({ data }: IGroupLoader): React.JSX.Element => {
-  console.log(data);
-  return <mesh></mesh>;
+const GroupLoader = ({ groupData }: IGroupLoader): React.JSX.Element => {
+  const selectedObjectName = SelectedObjectState(
+    (state) => state.selectedObjectName
+  );
+
+  return (
+    <Select
+      enabled={Boolean(
+        selectableObjects[groupData.name] && !selectedObjectName
+      )}
+    >
+      <group
+        position={groupData.position}
+        quaternion={groupData.quaternion}
+        scale={groupData.scale}
+        name={groupData.name}
+        onClick={(e) => handleObjectClick(e, SelectedObjectState)}
+      >
+        {groupData.children &&
+          groupData.children.length > 0 &&
+          groupData.children.map((child, childIndex) => {
+            if (child instanceof Group) {
+              return <GroupLoader groupData={child} key={childIndex} />;
+            } else if (child instanceof Mesh) {
+              return <MeshLoader meshData={child} key={childIndex} />;
+            }
+          })}
+        {/* Conditional Children */}
+        {groupData.name === "office_workplace_34_27_inch_screen" && <WebPage />}
+      </group>
+    </Select>
+  );
 };
 
 export default GroupLoader;
