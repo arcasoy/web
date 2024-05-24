@@ -1,5 +1,5 @@
 // Import packages
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 
 // Import Project Data
@@ -25,16 +25,22 @@ interface Props {
 }
 
 export default function PortPanelCardViewer(props: Props) {
-  const softwareCards = [];
-  const hardwareCards = [];
+  const [softwareCards, setSoftwareCards] = useState<Array<any>>([])
+  const [hardwareCards, setHardwareCards] = useState<Array<any>>([])
 
-  Object.keys(PortProjects).forEach(function (key, index) {
-    if (PortProjects[key].category === "software") {
-      softwareCards.push(PortProjects[key]);
-    } else if (PortProjects[key].category === "hardware") {
-      hardwareCards.push(PortProjects[key]);
+  useEffect(( )=> {
+    const softwareCardsNew:Array<any> = [...softwareCards];
+    const hardwareCardsNew:Array<any>= [...hardwareCards];
+
+    for (const [, value] of Object.entries(PortProjects)) {
+      if (value.category === 'software') softwareCardsNew.push(value)
+      else if (value.category === 'hardware') hardwareCardsNew.push(value)
     }
-  });
+
+    setSoftwareCards(softwareCardsNew)
+    setHardwareCards(hardwareCardsNew)
+  }, [])
+
   return (
     <StyledDiv className="port-panel-cards-wrapper">
       {props.toggle

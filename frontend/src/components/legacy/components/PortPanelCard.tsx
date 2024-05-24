@@ -1,7 +1,7 @@
 // Import packages
 import React from "react";
 import styled from "styled-components";
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 import useImage from "../hooks/useImage";
 
 const StyledDiv = styled.div`
@@ -35,11 +35,15 @@ const HoverTextStyledDiv = styled.div`
   justify-content: center;
 `;
 
-export default function PortPanelCard(props) {
+interface Props {
+  content: Record<any, any>
+}
+
+export default function PortPanelCard(props:Props) {
   const defaultImage = "portfolioItems/marvin-meyer-SYTO3xs06fU-unsplash.jpg";
 
   // Image source
-  const { loading, error, image } = useImage(
+  const { image } = useImage(
     typeof props.content.image != "undefined" &&
       typeof props.content.image.src != "undefined"
       ? props.content.image.src
@@ -60,10 +64,10 @@ export default function PortPanelCard(props) {
     skillsContent = props.content.skills.join(" | ");
 
   return (
-    <Link
-      to={props.content.path ? props.content.path : "/"}
-      style={{ color: "white" }}
-    >
+    // <Link
+    //   // to={props.content.path ? props.content.path : "/"}
+    //   style={{ color: "white" }}
+    // >
       <StyledDiv className="port-panel-card">
         <img
           src={image}
@@ -85,6 +89,6 @@ export default function PortPanelCard(props) {
           </div>
         </HoverTextStyledDiv>
       </StyledDiv>
-    </Link>
+    // </Link>
   );
 }

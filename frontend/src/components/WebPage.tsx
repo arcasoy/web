@@ -15,7 +15,7 @@ const WebPage = (): React.JSX.Element => {
         className="threedsitehtml"
         position={[0, 0, 10]}
         transform
-        material={<meshPhysicalMaterial side={DoubleSide} />}
+        // material={<meshPhysicalMaterial side={DoubleSide} />}
       >
         {/* <App /> */}
         <div style={{ width: "24000px", height: "13000px" }}>

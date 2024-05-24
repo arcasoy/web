@@ -26,7 +26,7 @@ const GroupLoader = ({ groupData }: IGroupLoader): React.JSX.Element => {
         quaternion={groupData.quaternion}
         scale={groupData.scale}
         name={groupData.name}
-        onClick={(e) => handleObjectClick(e, SelectedObjectState)}
+        onClick={(e) => handleObjectClick(e)}
       >
         {groupData.children &&
           groupData.children.length > 0 &&

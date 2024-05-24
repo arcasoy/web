@@ -4,35 +4,22 @@
 
 import { useEffect, useState } from "react";
 
-const useImage = (fileName) => {
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [image, setImage] = useState(null);
+const useImage = (fileName:string) => {
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | undefined>(undefined);
+  const [image, setImage] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     const fetchImage = async () => {
       // Image is a URL
-      if (fileName.startsWith("http")) {
         try {
-          const response = fileName;
+          const response = fileName.startsWith('http') ? fileName : `./${fileName}`;
           setImage(response);
-        } catch (err) {
+        } catch (err:any) {
           setError(err);
         } finally {
           setLoading(false);
         }
-      }
-      // Image is local
-      else {
-        try {
-          const response = await import(`../assets/images/${fileName}`);
-          setImage(response.default);
-        } catch (err) {
-          setError(err);
-        } finally {
-          setLoading(false);
-        }
-      }
     };
 
     fetchImage();

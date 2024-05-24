@@ -1,4 +1,5 @@
-import { Float, Sphere } from "@react-three/drei";
+import { Sphere } from "@react-three/drei";
+// import Float from drei to make the ball float
 import { testFragment } from "../shaders/testFragment";
 import { testVertex } from "../shaders/testVertex";
 import { Select } from "@react-three/postprocessing";
@@ -29,7 +30,7 @@ const Ball = () => {
         rotation={[0, Math.PI / 8, Math.PI / 2]}
         position={[0, 0.776, 0]}
         name="shader_sphere"
-        onClick={(e) => handleObjectClick(e, SelectedObjectState)}
+        onClick={(e) => handleObjectClick(e)}
       >
         <shaderMaterial
           vertexShader={testVertex}
