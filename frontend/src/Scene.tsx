@@ -1,13 +1,22 @@
 import { Canvas } from "@react-three/fiber"
 import { Selection } from "@react-three/postprocessing"
-import React, { Suspense } from "react"
+import React, { Suspense, useEffect } from "react"
 import { EffectComposer, Outline } from "@react-three/postprocessing"
 import OfficeModel from "./components/Office";
 import CameraController from "./controls/CameraController";
 import Ball from "./components/Ball";
 import { OrbitControls, Stage } from "@react-three/drei";
+import { useSearchParams } from "react-router-dom";
+import SceneState from "./state/SceneState";
 
 const Scene = (): React.JSX.Element  => {
+  const setDebugEnabled = SceneState((state) => state.setDebugEnabled)
+  const [searchParams] = useSearchParams();
+
+  useEffect(() => {
+    setDebugEnabled(searchParams.has('debug'))
+  }, [searchParams, setDebugEnabled])
+
   return(
   <Suspense fallback={null}>
     <Canvas
@@ -32,7 +41,7 @@ const Scene = (): React.JSX.Element  => {
         </EffectComposer>
         <color attach={"background"} args={["skyblue"]} />
         <OrbitControls
-          enablePan={false}
+          // enablePan={false}
           minPolarAngle={0}
           maxPolarAngle={Math.PI / 1.9}
           makeDefault
