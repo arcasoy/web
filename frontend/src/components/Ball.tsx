@@ -4,13 +4,10 @@ import { testFragment } from "../shaders/testFragment";
 import { testVertex } from "../shaders/testVertex";
 import { Select } from "@react-three/postprocessing";
 import { selectableObjects } from "../data/selectableObjects";
-import SelectedObjectState from "../state/SelectedObjectState";
 import { handleObjectClick } from "../utils/ThreeDHandlers";
 
 const Ball = () => {
-  const selectedObjectName = SelectedObjectState(
-    (state) => state.selectedObjectName
-  );
+
 
   const sphereRadius = 0.025;
 
@@ -22,7 +19,7 @@ const Ball = () => {
   return (
     <Select
       enabled={Boolean(
-        selectableObjects["shader_sphere"] && !selectedObjectName
+        selectableObjects["shader_sphere"]
       )}
     >
       <Sphere
@@ -31,6 +28,7 @@ const Ball = () => {
         position={[0, 0.776, 0]}
         name="shader_sphere"
         onClick={(e) => handleObjectClick(e)}
+        frustumCulled={false}
       >
         <shaderMaterial
           vertexShader={testVertex}

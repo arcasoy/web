@@ -3,22 +3,20 @@ import MeshLoader from "./MeshLoader";
 import { Select } from "@react-three/postprocessing";
 import { selectableObjects } from "../data/selectableObjects";
 import WebPage from "./WebPage";
-import SelectedObjectState from "../state/SelectedObjectState";
 import { handleObjectClick } from "../utils/ThreeDHandlers";
-
+import { memo } from "react";
+import SelectedObjectState from "../state/SelectedObjectState";
 interface IGroupLoader {
   groupData: Group;
 }
 
-const GroupLoader = ({ groupData }: IGroupLoader): React.JSX.Element => {
-  const selectedObjectName = SelectedObjectState(
-    (state) => state.selectedObjectName
-  );
+const GroupLoader = memo(({ groupData }: IGroupLoader): React.JSX.Element => {
+  const selectedObjectName = SelectedObjectState((state) => state. selectedObjectName)
 
   return (
     <Select
       enabled={Boolean(
-        selectableObjects[groupData.name] && !selectedObjectName
+        selectableObjects[groupData.name] 
       )}
     >
       <group
@@ -27,6 +25,7 @@ const GroupLoader = ({ groupData }: IGroupLoader): React.JSX.Element => {
         scale={groupData.scale}
         name={groupData.name}
         onClick={(e) => handleObjectClick(e)}
+        frustumCulled={false}
       >
         {groupData.children &&
           groupData.children.length > 0 &&
@@ -38,10 +37,10 @@ const GroupLoader = ({ groupData }: IGroupLoader): React.JSX.Element => {
             }
           })}
         {/* Conditional Children */}
-        {groupData.name === "office_workplace_34_27_inch_screen" && <WebPage />}
+        {groupData.name === "office_workplace_34_27_inch_screen" && selectedObjectName === "office_workplace_34_27_inch_screen" && <WebPage />}
       </group>
     </Select>
   );
-};
+});
 
 export default GroupLoader;

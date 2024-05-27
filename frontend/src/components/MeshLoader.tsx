@@ -1,11 +1,12 @@
 import { Group, Mesh } from "three";
 import GroupLoader from "./GroupLoader";
+import { memo } from "react";
 
 interface IMeshLoader {
   meshData: Mesh;
 }
 
-const MeshLoader = ({ meshData }: IMeshLoader): React.JSX.Element => {
+const MeshLoader = memo(({ meshData }: IMeshLoader): React.JSX.Element => {
   return (
     <mesh
       position={meshData.position}
@@ -14,6 +15,7 @@ const MeshLoader = ({ meshData }: IMeshLoader): React.JSX.Element => {
       geometry={meshData.geometry}
       material={meshData.material}
       name={meshData.name}
+      frustumCulled={false}
     >
       {meshData.children &&
         meshData.children.length > 0 &&
@@ -26,6 +28,6 @@ const MeshLoader = ({ meshData }: IMeshLoader): React.JSX.Element => {
         })}
     </mesh>
   );
-};
+});
 
 export default MeshLoader;

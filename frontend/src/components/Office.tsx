@@ -2,8 +2,9 @@ import { useGLTF } from "@react-three/drei";
 import GroupLoader from "./GroupLoader";
 import { Group, Mesh } from "three";
 import MeshLoader from "./MeshLoader";
+import { memo } from "react";
 
-const OfficeModel = () => {
+const OfficeModel = memo(() => {
   const { scene } = useGLTF("./office.glb");
 
   console.log(scene);
@@ -17,6 +18,6 @@ const OfficeModel = () => {
       {scene instanceof Mesh && <MeshLoader meshData={scene} />}
     </>
   );
-};
+});
 
 export default OfficeModel;
