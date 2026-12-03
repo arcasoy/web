@@ -9,7 +9,6 @@ import HomePanel from "./HomePanel";
 import logo from "../assets/images/AA.png";
 import { RiLinkedinFill } from "react-icons/ri";
 import { RiGithubFill } from "react-icons/ri";
-import { RiTwitterFill } from "react-icons/ri";
 import { RiInstagramLine } from "react-icons/ri";
 
 export default function Footer() {
@@ -51,10 +50,21 @@ export default function Footer() {
             <RiLinkedinFill className="footer-icon" />
           </a>
           <a
-            href="https://twitter.com/arcasoi"
-            aria-label="Twitter profile link"
+            href="https://x.com/arcasoi"
+            aria-label="X profile link"
           >
-            <RiTwitterFill className="footer-icon" />
+            {/* X logo from Simple Icons (CC0): https://simpleicons.org/?q=x */}
+            <svg
+              className="footer-icon"
+              viewBox="0 0 24 24"
+              width="1.5em"
+              height="1.5em"
+              fill="white"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" />
+            </svg>
           </a>
           <a
             href="https://www.instagram.com/arcasoi/"
@@ -64,7 +74,7 @@ export default function Footer() {
           </a>
         </div>
       </IconContext.Provider>
-      <p>© 2019-2024 by Alexander Arcasoy. All rights reserved.</p>
+      <p>© 2019-{new Date().getFullYear()} by Alexander Arcasoy. All rights reserved.</p>
     </HomePanel>
   );
 }
