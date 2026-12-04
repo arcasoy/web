@@ -39,8 +39,11 @@ const StyledNavbar = styled.div`
   }
 
   #nav-logo, #nav-balance-logo {
-    width: 106px;
+    width: 60px;
     height: 60px;
+    padding-inline: 23px;
+    box-sizing: content-box;
+    flex-shrink: 0;
     object-fit: contain;
   }
 
