@@ -12,8 +12,8 @@ import HamburgerButton from "./HamburgerButton";
 import { globalState, GlobalStateContext } from "../context/globalState";
 
 // Import assets
-const logo = require("../assets/images/nav-logo.webp");
-const StayUpdatedLogo = require("../assets/images/AA.png");
+import logo from "../assets/images/AA.svg";
+import StayUpdatedLogo from "../assets/images/AA-light.svg";
 
 // Styled Components
 const StyledNavbar = styled.div`
@@ -35,6 +35,12 @@ const StyledNavbar = styled.div`
     justify-content: center;
     align-items: center;
     padding: 0.25em;
+  }
+
+  #nav-logo, #nav-balance-logo {
+    width: 106px;
+    height: 60px;
+    object-fit: contain;
   }
 
   #nav-balance-logo {
@@ -66,7 +72,7 @@ const StyledNavbar = styled.div`
   }
 
   .nav-item:hover {
-    color: #ffd801;
+    color: #FC6238;
     transition: color 500ms;
   }
 
@@ -75,9 +81,9 @@ const StyledNavbar = styled.div`
     transition: color 500ms;
   }
 
-  #nav-yellow-bar {
+  #nav-accent-bar {
     position: absolute;
-    background: #ffd801;
+    background: #FC6238;
     width: 100%;
     height: 6px;
     bottom: 0;
@@ -134,7 +140,7 @@ const ReactModalStyles = {
     maxHeight: "40%",
     overflow: "auto",
     borderWidth: "10px",
-    borderColor: "#ffd801",
+    borderColor: "#FC6238",
     margin: "auto",
     padding: "0px",
     backgroundColor: "#161616",
@@ -283,7 +289,7 @@ export default function Navbar(props) {
             <img
               src={logo}
               id="nav-logo"
-              alt="Alex's Logo, two sideways A's formatted similar to HTML tags"
+              alt="Alex Arcasoy AA monogram"
             ></img>
           </a>
           <HamburgerButton />
@@ -322,10 +328,10 @@ export default function Navbar(props) {
         <img
           src={logo}
           id="nav-balance-logo"
-          alt="Alex's Logo, two sideways A's formatted similar to HTML tags"
+          alt="Alex Arcasoy AA monogram"
         ></img>
       </div>
-      <div id="nav-yellow-bar"></div>
+      <div id="nav-accent-bar"></div>
       <ReactModal
         isOpen={modalOpen}
         appElement={document.getElementsByClassName("App")}

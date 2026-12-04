@@ -7,8 +7,6 @@ import "./assets/global.css";
 
 //Import pages
 import HomePage from "./pages/HomePage";
-import SocialTrackerPage from "./pages/SocialTrackerPage";
-import TDSPage from "./pages/TDSPage";
 import ReliabilityTestPage from "./pages/ReliabilityTestPage";
 import NEUCapstonePage from "./pages/NEUCapstonePage";
 import BVEPage from "./pages/BVEPage";
@@ -37,8 +35,6 @@ function App() {
           <Navbar />
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/social-tracker" element={<SocialTrackerPage />} />
-            <Route path="/tds-web-dev" element={<TDSPage />} />
             <Route path="/reliability-test" element={<ReliabilityTestPage />} />
             <Route path="/foot-stretcher" element={<FootStretcherPage />} />
             <Route path="/neu-capstone" element={<NEUCapstonePage />} />

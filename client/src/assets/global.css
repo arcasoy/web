@@ -72,7 +72,7 @@ button {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background-color: #ffd801;
+  background-color: #FC6238;
 }
 
 .react-toggle {
@@ -119,22 +119,22 @@ button {
   height: 24px;
   padding: 0;
   border-radius: 30px;
-  background-color: #ffd801;
+  background-color: #FC6238;
   -webkit-transition: all 0.2s ease;
   -moz-transition: all 0.2s ease;
   transition: all 0.2s ease;
 }
 
 .react-toggle:hover:not(.react-toggle--disabled) .react-toggle-track {
-  background-color: #ffd801;
+  background-color: #FC6238;
 }
 
 .react-toggle--checked .react-toggle-track {
-  background-color: #ffd801;
+  background-color: #FC6238;
 }
 
 .react-toggle--checked:hover:not(.react-toggle--disabled) .react-toggle-track {
-  background-color: #ffd801;
+  background-color: #FC6238;
 }
 
 .react-toggle-track-check {
@@ -187,7 +187,7 @@ button {
   left: 1px;
   width: 22px;
   height: 22px;
-  border: 1px solid #ffd801;
+  border: 1px solid #FC6238;
   border-radius: 50%;
   background-color: #161616;
 
@@ -202,7 +202,7 @@ button {
 
 .react-toggle--checked .react-toggle-thumb {
   left: 27px;
-  border-color: #ffd801;
+  border-color: #FC6238;
 }
 
 .contact-input {
@@ -246,4 +246,21 @@ button {
 
 .ReactModal__Overlay--before-close {
   opacity: 0;
+}
+
+/* Match the About section's edges to the other homepage sections. */
+#aboutPanel {
+  padding-block: 1rem;
+}
+
+#about-panel-wrapper > h4:first-child {
+  margin-top: 0;
+}
+
+#about-content > p:last-child {
+  margin-bottom: 0;
+}
+
+#about-content > p {
+  font-size: clamp(13px, calc(5vw + 1px), 19px);
 }

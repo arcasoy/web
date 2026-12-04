@@ -2,7 +2,12 @@
   "Dover": {
     "category": "software",
     "title": "Dover Projects",
-    "skills": ["glTF", "AWS", "RollUp", "TypeScript"],
+    "skills": [
+      "glTF",
+      "AWS",
+      "RollUp",
+      "TypeScript"
+    ],
     "image": {
       "src": "portfolioItems/Dover/DoverCorpLogo.png",
       "alt": "Dover Logo"
@@ -12,9 +17,13 @@
   "Portfolio": {
     "category": "software",
     "title": "Portfolio Website",
-    "skills": ["React", "AWS", "Node"],
+    "skills": [
+      "React",
+      "AWS",
+      "Node"
+    ],
     "image": {
-      "src": "portfolioItems/PortfolioSite/AA.png",
+      "src": "portfolioItems/PortfolioSite/AA.svg",
       "alt": "Alex's Logo"
     },
     "path": "/portfolio"
@@ -22,37 +31,25 @@
   "BVE": {
     "category": "software",
     "title": "BVE Controls Engineering",
-    "skills": ["State Machines", "OOP", "System Design"],
+    "skills": [
+      "State Machines",
+      "OOP",
+      "System Design"
+    ],
     "image": {
       "src": "portfolioItems/BVE/Assembly-Machine.png",
       "alt": "Sample industrial automation cell"
     },
     "path": "/bve"
   },
-  "socialTracker": {
-    "category": "software",
-    "title": "Social Tracker",
-    "skills": ["GCP", "JavaScript", "SQL"],
-    "image": {
-      "src": "portfolioItems/SocialTracker/SocialTracker_Logo_Transparent.png",
-      "alt": "SocialTracker Logo"
-    },
-    "path": "/social-tracker"
-  },
-  "TDS": {
-    "category": "software",
-    "title": "TDS Website",
-    "skills": ["OAuth2", "API Calls", "Wix Velo"],
-    "image": {
-      "src": "portfolioItems/TDS/TDS Drip Purple.png",
-      "alt": "TDS Corporation Logo"
-    },
-    "path": "/tds-web-dev"
-  },
   "N95": {
     "category": "hardware",
     "title": "N95 Mask with Integrated Nasal Cannula",
-    "skills": ["SolidWorks Surfacing", "Injection Molding", "SLA 3D Printing"],
+    "skills": [
+      "SolidWorks Surfacing",
+      "Injection Molding",
+      "SLA 3D Printing"
+    ],
     "image": {
       "src": "portfolioItems/NEUCapstone/Cannula  Transp.png",
       "alt": "Capstone project: N95 mask with integrated nasal cannula"
@@ -62,7 +59,11 @@
   "footStretcher": {
     "category": "hardware",
     "title": "Foot Stretcher Optimization",
-    "skills": ["SolidWorks", "FEA", "DFMEA"],
+    "skills": [
+      "SolidWorks",
+      "FEA",
+      "DFMEA"
+    ],
     "image": {
       "src": "portfolioItems/HydrowFootStretcher/Final_FEA_edited-removebg-preview.png",
       "alt": "Foot Stretcher Finite Element Analysis"
@@ -72,7 +73,11 @@
   "reliabilityTest": {
     "category": "hardware",
     "title": "Reliability Test Design",
-    "skills": ["Mechanical Design", "Systems Engineering", "JavaScript"],
+    "skills": [
+      "Mechanical Design",
+      "Systems Engineering",
+      "JavaScript"
+    ],
     "image": {
       "src": "portfolioItems/Fresenius/IMG_20190628_114051.png",
       "alt": "Mechanical Reliability Test Fixture"

@@ -1,12 +1,9 @@
 import React, { useState, forwardRef, useContext } from "react";
-import Toggle from "react-toggle";
 import styled from "styled-components";
 
 //Import assets
 import headshot from "../assets/images/headshot.jpg";
 import resume from "../assets/Alexander Arcasoy Resume 2024.pdf";
-import snowboarding from "../assets/images/snowboarding.jpg";
-//import "react-toggle/style.css";
 
 //Import components
 import Parallax from "../components/Parallax";
@@ -19,9 +16,11 @@ import { GlobalStateContext } from "../context/globalState";
 
 // Styled Components
 const StyledHeadshot = styled.img`
+  object-fit: cover;
+  object-position: center;
   border-radius: 100%;
   border: solid;
-  border-color: #ffd801;
+  border-color: #FC6238;
   border-width: 7.5px;
 
   width: 45%;
@@ -31,38 +30,16 @@ const StyledPanelP = styled.p`
   font-size: clamp(14px, 5vw, 25px);
 `;
 
-const StyledLearnMoreDiv = styled.div`
-  flex-direction: row;
-  align-items: center;
-  gap: 1rem;
-
-  @media (max-width: 750px) {
-    flex-direction: column;
-  }
-`;
-
 const HomePage = forwardRef((props, ref) => {
   // get Global State Context
   const { scrollDynamicOffset, setScrollDynamicOffset } =
     useContext(GlobalStateContext);
-
-  // component level State declaration
-  const [portPanelToggle, setPortPanelToggle] = useState(true);
-  const [learnMoreToggle, setLearnMoreToggle] = useState(false);
 
   // contact form states
   const [formName, setFormName] = useState("");
   const [formEmail, setFormEmail] = useState("");
   const [formSubject, setFormSubject] = useState("");
   const [formMsg, setFormMsg] = useState("");
-
-  const handlePortPanelToggle = () => {
-    setPortPanelToggle(!portPanelToggle);
-  };
-
-  const handleLearnMoreClick = () => {
-    setLearnMoreToggle(!learnMoreToggle);
-  };
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
@@ -110,7 +87,7 @@ const HomePage = forwardRef((props, ref) => {
         >
           <h4>
             Nice to meet you. I'm an <br />
-            Engineer based in Boston.
+            Engineer based in New York City.
           </h4>
           <StyledHeadshot
             src={headshot}
@@ -119,47 +96,22 @@ const HomePage = forwardRef((props, ref) => {
             style={{ aspectRatio: "1 / 1" }}
           ></StyledHeadshot>
           <h4>
-            I'm passionate about Web3D, automating processes, and project-based
-            learning.
+            I'm interested in how technology shapes the way we live, think, and
+            move.
           </h4>
-          <StyledLearnMoreDiv
-            id="learn-more-content"
-            style={{
-              display: learnMoreToggle ? "flex" : "none",
-            }}
-          >
+          <div id="about-content">
             <p style={{ textAlign: "left" }}>
-              Thank you for viewing my portfolio! I graduated from Northeastern
-              University in 2021 with degrees in Mechanical Engineering (B.S.) &
-              Engineering Management (M.S.). I currently live in Cambridge, MA
-              while working as a software engineer for Dover Corporation on the
-              3D Platform team. <br /> <br />
-              I specialize in the architecture and development of Web3D
-              applications. I love that, by utilizing my mechanical engineering
-              background, I get to build highly scalable products that excite
-              end users beyond the standard web page.
+              Based in Manhattan, I'm a Senior Software Engineer at Motif with
+              a background in mechanical engineering and software. In 2021, I
+              graduated from Northeastern University with degrees in Mechanical
+              Engineering (B.S.) and Engineering Management (M.S.).
               <br /> <br />
-              When I'm not working, I enjoy weightlifting, cycling, cooking,
-              electronic music, snowboarding, and taking on personal projects to
-              learn more! Drop me a line if you have any exciting projects you'd
-              like to collaborate on!
+              That mix informs my approach to systems and interfaces, with a
+              focus on how thoughtful design can improve everyday life. Outside
+              of work, I enjoy weightlifting, cycling, electronic music, and
+              snowboarding.
             </p>
-            <div style={{ maxWidth: "100%" }}>
-              <img
-                src={snowboarding}
-                alt="Snow day in Killington, VT 2024"
-                style={{
-                  maxWidth: "200px",
-                  boxShadow: "rgba(0, 0, 0, 0.16) 0px 1px 4px",
-                  borderRadius: "5px",
-                }}
-              ></img>
-              <figcaption>Snow day in Killington, VT 2024</figcaption>
-            </div>
-          </StyledLearnMoreDiv>
-          <StyledButton onClick={handleLearnMoreClick}>
-            {learnMoreToggle ? "See Less" : "Learn More"}
-          </StyledButton>
+          </div>
         </div>
       </HomePanel>
       <Parallax imgPath="maarten-deckers-T5nXYXCf50I-unsplash.jpg" />
@@ -178,21 +130,9 @@ const HomePage = forwardRef((props, ref) => {
       <HomePanel id="portfolioPanel">
         <h2>Portfolio</h2>
         <StyledPanelP>
-          Click the images below to learn about each project.
+          Click a project to read its case study
         </StyledPanelP>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "25px",
-            justifyContent: "center",
-          }}
-        >
-          <h4>Software</h4>
-          <Toggle icons={false} onChange={handlePortPanelToggle} />
-          <h4>Hardware</h4>
-        </div>
-        <PortPanelCardViewer toggle={portPanelToggle} />
+        <PortPanelCardViewer />
       </HomePanel>
       <Parallax imgPath="meritt-thomas-PWA7RiUBBIo-unsplash.jpg" />
       <HomePanel id="contactPanel">
