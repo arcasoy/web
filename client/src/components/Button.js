@@ -10,22 +10,22 @@ const StyledButton = styled.button`
     switch (props.mode) {
       case "dark":
         return `
-            background-color: ${props.theme.colors.pureBlack};
-            color: ${props.theme.colors.pureWhite};
+            background-color: ${props.theme.colors.darkGray};
+            color: ${props.theme.colors.heading};
 
             :hover {
               background-color: transparent;
-              color: ${props.theme.colors.pureBlack}
+              color: ${props.theme.colors.darkGray}
             }
         `;
       default:
         return `
-            background-color: ${props.theme.colors.pureWhite};
-            color: ${props.theme.colors.pureBlack};
+            background-color: ${props.theme.colors.heading};
+            color: ${props.theme.colors.darkGray};
 
             :hover {
               background-color: transparent;
-              color: ${props.theme.colors.pureWhite}
+              color: ${props.theme.colors.heading}
             }
         `;
     }

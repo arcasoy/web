@@ -12,7 +12,8 @@ import HamburgerButton from "./HamburgerButton";
 import { globalState, GlobalStateContext } from "../context/globalState";
 
 // Import assets
-import logo from "../assets/images/AA.svg";
+import theme from "../assets/theme";
+import logo from "../assets/images/AA-light.svg";
 import StayUpdatedLogo from "../assets/images/AA-light.svg";
 
 // Styled Components
@@ -20,10 +21,10 @@ const StyledNavbar = styled.div`
   z-index: 10;
   position: sticky;
   top: 0;
-  background-color: ${(props) => props.theme.colors.pureWhite};
+  background-color: ${(props) => props.theme.colors.darkGray};
   width: 100%;
   min-height: 82px;
-  box-shadow: 0px 5px 20px 10px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
 
   #nav-flex-elements {
     display: inline-flex;
@@ -63,6 +64,7 @@ const StyledNavbar = styled.div`
     border: none;
     background: transparent;
     font-size: 16px;
+    line-height: 1.4;
     text-decoration: none;
     margin: auto;
   }
@@ -77,16 +79,8 @@ const StyledNavbar = styled.div`
   }
 
   .nav-item:not(:hover) {
-    color: #000;
+    color: ${(props) => props.theme.colors.heading};
     transition: color 500ms;
-  }
-
-  #nav-accent-bar {
-    position: absolute;
-    background: #FC6238;
-    width: 100%;
-    height: 6px;
-    bottom: 0;
   }
 
   #nav-hamburger {
@@ -143,7 +137,7 @@ const ReactModalStyles = {
     borderColor: "#FC6238",
     margin: "auto",
     padding: "0px",
-    backgroundColor: "#161616",
+    backgroundColor: theme.colors.darkGray,
 
     display: "flex",
     flexDirection: "column",
@@ -155,12 +149,12 @@ const ReactModalStyles = {
 
 const StayUpdatedEmailStyle = {
   background: "transparent",
-  color: "#ffffff",
+  color: theme.colors.bodyText,
   border: "solid",
-  borderColor: "white",
+  borderColor: theme.colors.border,
   padding: "0.5rem",
   margin: "5px 0px",
-  borderWidth: "3px",
+  borderWidth: "1px",
   maxWidth: "50%",
   fontFamily: "Futura",
   fontSize: "18px",
@@ -331,14 +325,13 @@ export default function Navbar(props) {
           alt="Alex Arcasoy AA monogram"
         ></img>
       </div>
-      <div id="nav-accent-bar"></div>
       <ReactModal
         isOpen={modalOpen}
         appElement={document.getElementsByClassName("App")}
         onRequestClose={handleModalClose}
         shouldCloseOnOverlayClick={true}
         shouldCloseOnEsc={true}
-        closeTimeoutMS={1000}
+        closeTimeoutMS={150}
         style={ReactModalStyles}
       >
         <img
@@ -353,10 +346,10 @@ export default function Navbar(props) {
             opacity: "0.5",
           }}
         ></img>
-        <h4 style={{ color: "white", zIndex: 10, textAlign: "center" }}>
+        <h4 style={{ color: theme.colors.heading, zIndex: 10, textAlign: "center" }}>
           Stay Updated
         </h4>
-        <p style={{ color: "white", textAlign: "center", zIndex: 10 }}>
+        <p style={{ color: theme.colors.bodyText, textAlign: "center", zIndex: 10 }}>
           Add your email to hear about Alex's project and website updates!
         </p>
         <form

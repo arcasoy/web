@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "Lulo-Clean";
+  src: url("./lulo-clean-bold.ttf") format("truetype");
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Futura";
+  src: url("./futura-book.ttf") format("truetype");
+  font-display: block;
+}

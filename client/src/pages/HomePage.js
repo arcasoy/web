@@ -3,7 +3,7 @@ import styled from "styled-components";
 
 //Import assets
 import headshot from "../assets/images/headshot.jpg";
-import resume from "../assets/Alexander Arcasoy Resume 2024.pdf";
+import resume from "../assets/Alexander Arcasoy Resume.pdf";
 
 //Import components
 import Parallax from "../components/Parallax";
@@ -87,7 +87,7 @@ const HomePage = forwardRef((props, ref) => {
         >
           <h4>
             Nice to meet you. I'm an <br />
-            Engineer based in New York City.
+            Engineer based in New York City
           </h4>
           <StyledHeadshot
             src={headshot}
@@ -97,7 +97,7 @@ const HomePage = forwardRef((props, ref) => {
           ></StyledHeadshot>
           <h4>
             I'm interested in how technology shapes the way we live, think, and
-            move.
+            move
           </h4>
           <div id="about-content">
             <p style={{ textAlign: "left" }}>
@@ -118,7 +118,7 @@ const HomePage = forwardRef((props, ref) => {
       <HomePanel id="resumePanel">
         <h2>Resume</h2>
         <StyledPanelP>
-          To view my resume, please click the button below.
+          To view my resume, please click the button below
         </StyledPanelP>
         <StyledButton
           onClick={() => window.open(resume, "_blank", "noopener,noreferrer")}

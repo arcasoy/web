@@ -1,17 +1,3 @@
-@font-face {
-  font-family: "Lulo-Clean";
-  src: local("Lulo-Clean"),
-    url("./fonts/Lulo\ Clean\ W01\ One\ Bold.ttf") format("truetype");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Futura";
-  src: local("Futura"),
-    url("./fonts/Futura\ LT\ W01\ Book.ttf") format("truetype");
-  font-display: swap;
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -59,6 +45,7 @@ li {
   font-family: "Futura";
   font-size: clamp(12px, 5vw, 18px);
   margin: 0.5rem;
+  line-height: 1.6;
 }
 
 button {
@@ -72,7 +59,7 @@ button {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background-color: #FC6238;
+  background-color: var(--surface-dark);
 }
 
 .react-toggle {
@@ -207,12 +194,12 @@ button {
 
 .contact-input {
   background: transparent;
-  color: #ffffff;
+  color: var(--text-body);
   border: solid;
-  border-color: white;
+  border-color: var(--border-subtle);
   padding: 0.5rem;
   margin: 5px 0px;
-  border-width: 3px;
+  border-width: 1px;
   width: 80%;
   max-width: 750px;
   font-family: "Futura";
@@ -220,7 +207,7 @@ button {
 }
 
 .contact-input::placeholder {
-  color: #ffffff;
+  color: var(--text-body);
 }
 
 /* .react-toggle--focus .react-toggle-thumb {
@@ -237,7 +224,7 @@ button {
 
 .ReactModal__Overlay {
   opacity: 0;
-  transition: opacity 1000ms ease-in-out;
+  transition: opacity 150ms ease-out;
 }
 
 .ReactModal__Overlay--after-open {

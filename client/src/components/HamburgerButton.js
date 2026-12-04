@@ -24,7 +24,7 @@ const StyledDiv = styled.div`
     padding: 0;
     width: 30px;
     height: 4px;
-    background-color: #000000;
+    background-color: ${(props) => props.theme.colors.heading};
     display: block;
     border-radius: 4px;
     transition: all 0.4s ease-in-out;

@@ -6,6 +6,7 @@ import { IconContext } from "react-icons";
 import HomePanel from "./HomePanel";
 
 //Import assets
+import theme from "../assets/theme";
 import logo from "../assets/images/AA-light.svg";
 import { RiLinkedinFill } from "react-icons/ri";
 import { RiGithubFill } from "react-icons/ri";
@@ -24,7 +25,7 @@ export default function Footer() {
       ></img>
       <IconContext.Provider
         value={{
-          color: "white",
+          color: theme.colors.heading,
           size: "1.8em",
           className: "footer-icon",
         }}
@@ -39,7 +40,7 @@ export default function Footer() {
           }}
         >
           <a
-            href="https://x.com/arcasoi"
+            href="https://x.com/arcasoy_a"
             aria-label="X profile link"
           >
             {/* X logo from Simple Icons (CC0): https://simpleicons.org/?q=x */}
@@ -48,7 +49,7 @@ export default function Footer() {
               viewBox="0 0 24 24"
               width="1.5em"
               height="1.5em"
-              fill="white"
+              fill={theme.colors.heading}
               aria-hidden="true"
               focusable="false"
             >
@@ -72,7 +73,11 @@ export default function Footer() {
           </a>
         </div>
       </IconContext.Provider>
-      <p>© 2019-{new Date().getFullYear()} by Alexander Arcasoy. All rights reserved.</p>
+      <p>
+        © 2019-{new Date().getFullYear()} by Alexander Arcasoy
+        <br />
+        All rights reserved
+      </p>
     </HomePanel>
   );
 }
