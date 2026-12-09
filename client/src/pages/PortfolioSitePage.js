@@ -5,7 +5,8 @@ import React, { useEffect } from "react";
 import PortPagePanel from "../components/PortPagePanel";
 
 // Import assets
-import AALogo from "../assets/images/portfolioItems/PortfolioSite/AA.svg";
+// Dark-letter version: this page's image panel has a white background.
+import AALogo from "../assets/images/AA.svg";
 import PortProjectsJSON from "../assets/images/portfolioItems/PortfolioSite/PortProjectsJSON.PNG";
 import ContactFormAWS from "../assets/images/portfolioItems/PortfolioSite/ContactFormAWS.PNG";
 import StayUpdatedAWS from "../assets/images/portfolioItems/PortfolioSite/StayUpdatedAWS.PNG";

@@ -5,10 +5,11 @@ import { Link } from "react-router-dom";
 import useImage from "../hooks/useImage";
 
 const StyledDiv = styled.div`
-  diplay: block;
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   position: relative;
+  overflow: hidden;
 
   :not(:hover) > div {
     visibility: hidden;
@@ -23,11 +24,7 @@ const StyledDiv = styled.div`
 
 const HoverTextStyledDiv = styled.div`
   position: absolute;
-  top: 0px;
-  left: 50%;
-  transform: translate(-50%);
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: 5;
   background: rgba(0, 0, 0, 0.5);
 

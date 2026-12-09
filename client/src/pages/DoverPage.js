@@ -27,8 +27,7 @@ export default function DoverPage() {
       {/* Overview panel */}
       <PortPagePanel mode="off-white">
         <h3 style={{ marginTop: "25px" }} className="port-page-section-title">
-          Dover Coporation <br />
-          Projects
+          Dover
         </h3>
         <div
           style={{

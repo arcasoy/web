@@ -1,5 +1,5 @@
 //Import packages
-import React, { useState } from "react";
+import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 //Import assets
@@ -18,19 +18,13 @@ import ThreePage from "./pages/three/ThreePage";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
-//Import context
-import { GlobalStateContext } from "./context/globalState";
 import FootStretcherPage from "./pages/FootStretcherPage";
 import DoverPage from "./pages/DoverPage";
+import MotifPage from "./pages/MotifPage";
 
 function App() {
-  const [scrollDynamicOffset, setScrollDynamicOffset] = useState(0);
-
   return (
     <div className="App">
-      <GlobalStateContext.Provider
-        value={{ scrollDynamicOffset, setScrollDynamicOffset }}
-      >
         <BrowserRouter>
           <Navbar />
           <Routes>
@@ -43,10 +37,10 @@ function App() {
             <Route path="/x" element={<XLogoPage />} />
             <Route path="/three" element={<ThreePage />} />
             <Route path="/dover" element={<DoverPage />} />
+            <Route path="/motif" element={<MotifPage />} />
           </Routes>
         </BrowserRouter>
         <Footer />
-      </GlobalStateContext.Provider>
     </div>
   );
 }

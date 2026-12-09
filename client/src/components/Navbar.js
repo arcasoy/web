@@ -1,6 +1,6 @@
 // Import packages
-import React, { useEffect, useState, useRef, useContext } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import ReactModal from "react-modal";
 
@@ -8,13 +8,21 @@ import ReactModal from "react-modal";
 import StyledButton from "../components/Button";
 import HamburgerButton from "./HamburgerButton";
 
-//Import Context
-import { globalState, GlobalStateContext } from "../context/globalState";
+import scrollToSection from "../utils/scrollToSection";
 
 // Import assets
 import theme from "../assets/theme";
 import logo from "../assets/images/AA-light.svg";
 import StayUpdatedLogo from "../assets/images/AA-light.svg";
+
+// Header links. To add one, add an entry here and give the target element
+// that id. sectionId null scrolls to the top of the page.
+const NAV_SECTIONS = [
+  { label: "Home", sectionId: null },
+  { label: "Resume", sectionId: "resumePanel" },
+  { label: "Portfolio", sectionId: "portfolioPanel" },
+  { label: "Contact", sectionId: "contactPanel" },
+];
 
 // Styled Components
 const StyledNavbar = styled.div`
@@ -94,9 +102,19 @@ const StyledNavbar = styled.div`
     #nav-flex-elements {
       flex-direction: column;
       width: 100%;
+      box-sizing: border-box; /* keep padding inside the 100% width */
     }
+    /* Dropdown overlays the page below the bar instead of growing the
+       navbar, so opening it never pushes the content down. */
     #nav-links {
       flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding-bottom: 0.5em;
+      background-color: ${(props) => props.theme.colors.darkGray};
+      box-shadow: 0 12px 16px rgba(0, 0, 0, 0.3);
     }
     #nav-links > a {
       padding: 0.5em;
@@ -167,75 +185,48 @@ export default function Navbar(props) {
   const [modalOpen, setModalOpen] = useState(false);
   const [windowWidth, setWindowWidth] = useState(0);
 
-  // Global State Context
-  const { scrollDynamicOffset, setScrollDynamicOffset } =
-    useContext(GlobalStateContext);
-
-  // Scroll states
-  const [scrollToHome, setScrollToHome] = useState(false);
-  const [scrollToResume, setScrollToResume] = useState(false);
-  const [scrollToPortfolio, setScrollToPortfolio] = useState(false);
-  const [scrollToContact, setScrollToContact] = useState(false);
+  const navRef = useRef(null);
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   //Stay Updated form state
   const [stayUpdatedEmail, setStayUpdatedEmail] = useState("");
 
-  // Get navbar height
+  // Publish the navbar's live height as --nav-height. global.css uses it for
+  // scroll-padding-top, so every scroll lands just below the navbar.
   useEffect(() => {
-    //function for running state setting
-    const getNavbarHeight = () => {
-      let nav = document.getElementById("main-nav");
-      //setDynamicOffset in global state context
-      setScrollDynamicOffset(-nav.clientHeight);
-    };
-    //function to get window width
-    const getWindowWidth = () => {
-      setWindowWidth(window.innerWidth);
-    };
-    // run on window resize
-    window.addEventListener("resize", () => {
-      getNavbarHeight();
-      getWindowWidth();
-    });
-    // run on window load
-    window.addEventListener("load", () => {
-      getNavbarHeight();
-      getWindowWidth();
-    });
-  }, [scrollDynamicOffset, setScrollDynamicOffset]);
+    const nav = navRef.current;
+    const publish = () =>
+      document.documentElement.style.setProperty(
+        "--nav-height",
+        `${nav.offsetHeight}px`
+      );
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, []);
 
-  // Scroll to specific sub element
+  // Track window width (for collapsing the mobile menu on desktop).
   useEffect(() => {
-    //handle Scrolling
-    const handleScroll = (ele) => {
-      let scrollDest =
-        ele.getBoundingClientRect().top + window.scrollY + scrollDynamicOffset;
-      window.scrollTo(0, scrollDest);
-    };
+    const update = () => setWindowWidth(window.innerWidth);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
-    // Timeout 200ms to ensure screen paints
-    setTimeout(() => {
-      if (scrollToHome) {
-        handleScroll(document.getElementsByClassName("App")[0]);
-        setScrollToHome(false);
-      } else if (scrollToResume) {
-        handleScroll(document.getElementById("resumePanel"));
-        setScrollToResume(false);
-      } else if (scrollToPortfolio) {
-        handleScroll(document.getElementById("portfolioPanel"));
-        setScrollToPortfolio(false);
-      } else if (scrollToContact) {
-        handleScroll(document.getElementById("contactPanel"));
-        setScrollToContact(false);
-      }
-    }, 200);
-  }, [
-    scrollToHome,
-    scrollToResume,
-    scrollToPortfolio,
-    scrollToContact,
-    scrollDynamicOffset,
-  ]);
+  const closeMobileMenu = () => {
+    document.getElementById("nav-links")?.classList.add("hamburgerHide");
+    const toggle = document.getElementById("checkbox1");
+    if (toggle) toggle.checked = false;
+  };
+
+  const handleNavClick = (e, sectionId) => {
+    e.preventDefault();
+    closeMobileMenu();
+    if (pathname !== "/") navigate("/");
+    scrollToSection(sectionId);
+  };
 
   useEffect(() => {
     if (windowWidth > 1140) {
@@ -279,7 +270,7 @@ export default function Navbar(props) {
   };
 
   return (
-    <StyledNavbar id="main-nav">
+    <StyledNavbar id="main-nav" ref={navRef}>
       <div id="nav-flex-elements">
         <div id="nav-mobile-top">
           <a href="/" id="nav-logo-link">
@@ -292,32 +283,16 @@ export default function Navbar(props) {
           <HamburgerButton />
         </div>
         <div id="nav-links" className="nav-links-class hamburgerHide">
-          <Link to="/" className={"nav-item"}>
-            <p className={"nav-item"} onClick={() => setScrollToHome(true)}>
-              Home
-            </p>
-          </Link>
-
-          <Link to="/" className={"nav-item"}>
-            <p className={"nav-item"} onClick={() => setScrollToResume(true)}>
-              Resume
-            </p>
-          </Link>
-
-          <Link to="/" className={"nav-item"}>
-            <p
-              className={"nav-item"}
-              onClick={() => setScrollToPortfolio(true)}
+          {NAV_SECTIONS.map(({ label, sectionId }) => (
+            <a
+              key={label}
+              href={sectionId ? `/#${sectionId}` : "/"}
+              className="nav-item"
+              onClick={(e) => handleNavClick(e, sectionId)}
             >
-              Portfolio
-            </p>
-          </Link>
-
-          <Link to="/" className={"nav-item"}>
-            <p className={"nav-item"} onClick={() => setScrollToContact(true)}>
-              Contact
-            </p>
-          </Link>
+              <p className="nav-item">{label}</p>
+            </a>
+          ))}
           <button onClick={handleModalOpen} className="nav-item">
             Stay Updated
           </button>

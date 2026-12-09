@@ -136,7 +136,7 @@ export default function ReliabilityTestPage() {
             unrealistic damage to the subassembly, the 1mm linear actuation that
             corresponded to proper pump operation was tracked.
           </p>
-          <video autoPlay={true} loop={true} style={{ maxWidth: "500px" }}>
+          <video autoPlay={true} loop={true} style={{ maxWidth: "min(500px, 100%)" }}>
             <source src={FresVid} type="video/mp4" />
             Sorry, your browser doesn't support embedded videos.
           </video>

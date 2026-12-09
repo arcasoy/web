@@ -20,7 +20,8 @@ export default function Footer() {
         alt="Alex Arcasoy AA monogram"
         style={{
           height: "3em",
-          margin: "1em",
+          margin: "0 auto 1em",
+          display: "block",
         }}
       ></img>
       <IconContext.Provider

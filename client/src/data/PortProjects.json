@@ -1,9 +1,24 @@
 {
+  "Motif": {
+    "category": "software",
+    "title": "Motif",
+    "skills": [
+      "Three.js",
+      "Rust",
+      "AWS",
+      "Developer Tools"
+    ],
+    "image": {
+      "src": "portfolioItems/Motif/MotifLogo.svg",
+      "alt": "Motif logo"
+    },
+    "path": "/motif"
+  },
   "Dover": {
     "category": "software",
-    "title": "Dover Projects",
+    "title": "Dover",
     "skills": [
-      "glTF",
+      "Three.js",
       "AWS",
       "RollUp",
       "TypeScript"

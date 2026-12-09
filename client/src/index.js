@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import "./assets/index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
+import devOverflowWarning from "./devOverflowWarning";
 import { ThemeProvider, createGlobalStyle } from "styled-components";
 import { ParallaxProvider } from "react-scroll-parallax";
 
@@ -41,3 +42,4 @@ root.render(
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
+devOverflowWarning();

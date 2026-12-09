@@ -1,4 +1,4 @@
-import React, { useState, forwardRef, useContext } from "react";
+import React, { useState, forwardRef } from "react";
 import styled from "styled-components";
 
 //Import assets
@@ -10,9 +10,6 @@ import Parallax from "../components/Parallax";
 import HomePanel from "../components/HomePanel";
 import StyledButton from "../components/Button";
 import PortPanelCardViewer from "../components/PortPanelCardViewer";
-
-//Import Context
-import { GlobalStateContext } from "../context/globalState";
 
 // Styled Components
 const StyledHeadshot = styled.img`
@@ -31,10 +28,6 @@ const StyledPanelP = styled.p`
 `;
 
 const HomePage = forwardRef((props, ref) => {
-  // get Global State Context
-  const { scrollDynamicOffset, setScrollDynamicOffset } =
-    useContext(GlobalStateContext);
-
   // contact form states
   const [formName, setFormName] = useState("");
   const [formEmail, setFormEmail] = useState("");
@@ -76,8 +69,9 @@ const HomePage = forwardRef((props, ref) => {
   return (
     <>
       <Parallax
-        imgPath="wenhao-ryan-zGx9P250WaE-unsplash.jpg"
+        imgPath="volcano-nosky.webp"
         aspectRatio="2.5"
+        volcano
         name="true"
       />
       <HomePanel id="aboutPanel">
@@ -96,20 +90,20 @@ const HomePage = forwardRef((props, ref) => {
             style={{ aspectRatio: "1 / 1" }}
           ></StyledHeadshot>
           <h4>
-            I'm interested in how technology shapes the way we live, think, and
-            move
+            I enjoy developing technology that improves how people live, work,
+            and move
           </h4>
           <div id="about-content">
             <p style={{ textAlign: "left" }}>
-              Based in Manhattan, I'm a Senior Software Engineer at Motif with
-              a background in mechanical engineering and software. In 2021, I
-              graduated from Northeastern University with degrees in Mechanical
-              Engineering (B.S.) and Engineering Management (M.S.).
+              I'm a Senior Software Engineer at Motif, building tools for
+              architecture, engineering, and construction. I started out in
+              mechanical engineering, earning a B.S. in Mechanical Engineering
+              and an M.S. in Engineering Management from Northeastern in 2021.
               <br /> <br />
               That mix informs my approach to systems and interfaces, with a
               focus on how thoughtful design can improve everyday life. Outside
-              of work, I enjoy weightlifting, cycling, electronic music, and
-              snowboarding.
+              of work, I enjoy cycling, travel, photography, weightlifting,
+              music, and snowboarding.
             </p>
           </div>
         </div>
@@ -117,9 +111,6 @@ const HomePage = forwardRef((props, ref) => {
       <Parallax imgPath="maarten-deckers-T5nXYXCf50I-unsplash.jpg" />
       <HomePanel id="resumePanel">
         <h2>Resume</h2>
-        <StyledPanelP>
-          To view my resume, please click the button below
-        </StyledPanelP>
         <StyledButton
           onClick={() => window.open(resume, "_blank", "noopener,noreferrer")}
         >
@@ -134,7 +125,7 @@ const HomePage = forwardRef((props, ref) => {
         </StyledPanelP>
         <PortPanelCardViewer />
       </HomePanel>
-      <Parallax imgPath="meritt-thomas-PWA7RiUBBIo-unsplash.jpg" />
+      <Parallax imgPath="edge-hudson-yards.webp" bgPosition="center top" />
       <HomePanel id="contactPanel">
         <h2>Contact</h2>
         <form
