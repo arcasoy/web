@@ -4,6 +4,14 @@
 
 import { useEffect, useState } from "react";
 
+// URL of every local image under assets/images (the files themselves are
+// still fetched by the browser only when rendered). Keys look like
+// "../assets/images/portfolioItems/Dover/DoverCorpLogo.png".
+const localImages = import.meta.glob(
+  "../assets/images/**/*.{png,jpg,jpeg,gif,svg,webp,avif}",
+  { import: "default", eager: true }
+);
+
 const useImage = (fileName) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -25,8 +33,9 @@ const useImage = (fileName) => {
       // Image is local
       else {
         try {
-          const response = await import(`../assets/images/${fileName}`);
-          setImage(response.default);
+          const url = localImages[`../assets/images/${fileName}`];
+          if (!url) throw new Error(`Image not found: ${fileName}`);
+          setImage(url);
         } catch (err) {
           setError(err);
         } finally {

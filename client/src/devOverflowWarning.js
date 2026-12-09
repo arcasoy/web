@@ -42,7 +42,7 @@ function check() {
 }
 
 export default function devOverflowWarning() {
-  if (process.env.NODE_ENV !== "development") return;
+  if (!import.meta.env.DEV) return;
   let t;
   const schedule = () => {
     clearTimeout(t);
