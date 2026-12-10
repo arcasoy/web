@@ -125,8 +125,25 @@ export default function MotifPage() {
   return (
     <>
       <PortPagePanel mode="off-white">
-        <h3 className="port-page-section-title">Motif</h3>
-        <div className="port-page-section-content-offset">
+        <h3 style={{ marginTop: "25px" }} className="port-page-section-title">
+          Motif
+        </h3>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "1rem",
+            marginTop: "25px",
+          }}
+          className="port-page-section-content-offset"
+        >
+          <p>
+            Motif is a browser-based workspace for 2D drawings and 3D models,
+            used by architecture, engineering, and construction teams. I've built
+            many features in this performance-sensitive environment, in React
+            and Three.js for Motif Review and in Rust and WebAssembly for Motif
+            Design.
+          </p>
           <div className="overview-details" style={{ flexWrap: "wrap", gap: "1rem" }}>
             <div>
               <p className="overview-details-title">Role</p>
@@ -141,13 +158,6 @@ export default function MotifPage() {
               <p className="overview-details-content">June 2024 - Present</p>
             </div>
           </div>
-          <p>
-            Motif is a browser-based workspace for 2D drawings and 3D models,
-            used by architecture, engineering, and construction teams. I've built
-            many features in this performance-sensitive environment, in React
-            and Three.js for Motif Review and in Rust and WebAssembly for Motif
-            Design.
-          </p>
         </div>
       </PortPagePanel>
       <PortPagePanel>
