@@ -5,7 +5,9 @@ import { Link } from "react-router-dom";
 import useImage from "../hooks/useImage";
 
 const StyledDiv = styled.div`
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   aspect-ratio: 1 / 1;
   position: relative;
@@ -44,12 +46,11 @@ export default function PortPanelCard(props) {
   );
 
   //Image alt
-  let imageAlt;
-  if (typeof props.content.image != "undefined") {
-    imageAlt = props.content.image;
-  } else {
-    imageAlt = "Default project image";
-  }
+  const imageAlt = props.content.image?.alt ?? "Default project image";
+
+  // Optional per-project image size (0-1) for small logos that would look
+  // oversized or blurry if stretched to fill the card.
+  const imageSize = `${(props.content.image?.scale ?? 1) * 100}%`;
 
   //Card Skills
   let skillsContent = "";
@@ -59,7 +60,7 @@ export default function PortPanelCard(props) {
   return (
     <Link
       to={props.content.path ? props.content.path : "/"}
-      style={{ color: "white" }}
+      style={{ color: "white", display: "block", width: "100%" }}
     >
       <StyledDiv className="port-panel-card">
         <img
@@ -67,8 +68,8 @@ export default function PortPanelCard(props) {
           alt={imageAlt}
           style={{
             objectFit: "contain",
-            width: "100%",
-            height: "100%",
+            width: imageSize,
+            height: imageSize,
             display: "block",
             zIndex: "0",
           }}

@@ -43,6 +43,21 @@
     },
     "path": "/portfolio"
   },
+  "Advent": {
+    "category": "hardware",
+    "title": "Advent Robotic Automation",
+    "skills": [
+      "SPEL+",
+      "Computer Vision",
+      "TCP Sockets"
+    ],
+    "image": {
+      "src": "portfolioItems/Advent/AdventMark.png",
+      "alt": "Advent Technologies logo",
+      "scale": 0.6
+    },
+    "path": "/advent"
+  },
   "BVE": {
     "category": "software",
     "title": "BVE Controls Engineering",

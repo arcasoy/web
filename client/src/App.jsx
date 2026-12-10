@@ -9,6 +9,7 @@ import "./assets/global.css";
 import HomePage from "./pages/HomePage";
 import NEUCapstonePage from "./pages/NEUCapstonePage";
 import BVEPage from "./pages/BVEPage";
+import AdventPage from "./pages/AdventPage";
 import PortfolioSitePage from "./pages/PortfolioSitePage";
 
 //Import components
@@ -29,6 +30,7 @@ function App() {
             <Route path="/foot-stretcher" element={<FootStretcherPage />} />
             <Route path="/neu-capstone" element={<NEUCapstonePage />} />
             <Route path="/bve" element={<BVEPage />} />
+            <Route path="/advent" element={<AdventPage />} />
             <Route path="/portfolio" element={<PortfolioSitePage />} />
             <Route path="/dover" element={<DoverPage />} />
             <Route path="/motif" element={<MotifPage />} />
