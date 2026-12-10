@@ -1,0 +1,21 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Vite 8 needs Node 20.19+; the default Amplify image runs Node 16.
+        - nvm install 22
+        - nvm use 22
+        - node -v
+        - cd client
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: client/build
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - client/node_modules/**/*
