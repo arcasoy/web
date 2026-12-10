@@ -51,7 +51,7 @@ export const C = {
   line: "#777975",
 };
 
-function Container({ x, y, w, h, label, c }) {
+export function Container({ x, y, w, h, label, c }) {
   return (
     <g>
       <rect
