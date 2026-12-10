@@ -82,10 +82,10 @@ export default function BVEPage() {
           <p>
             I began at Blackstone Valley Engineering (BVE) as a Controls Co-Op,
             transitioning to a consultant after my Co-Op term had ended. While
-            there, I lead the controls (software) devlopment for two healthcare
+            there, I led the controls (software) development for two healthcare
             based industrial automated test stands, and built scripts for two
             interacting 6-axis FANUC robots for an automated manufacturing
-            process. This role invovled many software development concepts that
+            process. This role involved many software development concepts that
             I learned while on the job to deliver high quality machines.
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function BVEPage() {
         </h3>
         <div className="port-page-section-content-offset">
           <p>
-            I used psudo-objects to represent the physical units being testing
+            I used pseudo-objects to represent the physical units being tested
             or manufactured within the automation cells. Although different than
             traditional OOP due to the lack of support for methods in ladder
             logic, the pseudo-objects I created were used to track state on
@@ -144,7 +144,7 @@ export default function BVEPage() {
             for varied information such as integers tracking the step number of
             the process a certain part has reached and mapping to lookup tables,
             bits for complete/incomplete states, strings for IDs, reals (floats)
-            for sensor data, etc. The object would be instatiated for each part
+            for sensor data, etc. The object would be instantiated for each part
             added to the process.
           </p>
         </div>

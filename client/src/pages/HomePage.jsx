@@ -58,7 +58,7 @@ const HomePage = forwardRef((props, ref) => {
         setFormSubject("");
         setFormMsg("Message Sent!");
       } else {
-        setFormMsg("An error occured");
+        setFormMsg("An error occurred");
       }
     } catch (err) {
       console.log(err);

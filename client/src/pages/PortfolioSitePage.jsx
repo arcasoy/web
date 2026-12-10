@@ -94,13 +94,13 @@ export default function BVEPage() {
         <h3 className="port-page-section-title">Front End</h3>
         <div className="port-page-section-content-offset">
           <p>
-            The frontend was build with React. I began with create-react-app,
+            The frontend was built with React. I began with create-react-app,
             then added my own folder structure after researching optimal React
             folder structure for medium-sized projects, including folders for
             assets, components, context, hooks, and pages.
             <br /> <br />
-            Below are some of the highlights that may not be noticable from a
-            glance at the site. I'm always looking to impove, so if you see any
+            Below are some of the highlights that may not be noticeable from a
+            glance at the site. I'm always looking to improve, so if you see any
             pitfalls on the site please feel free to reach out using the contact
             form on the home page to get in touch!
           </p>
@@ -126,7 +126,7 @@ export default function BVEPage() {
             This site was designed to be responsive down to screens 350px wide.
             Changes in layout in portfolio pages and the navigation bar occur as
             the size of the window is reduced. Flex directions change from row
-            to column, the nagivation bar hides elements and adds a hamburger
+            to column, the navigation bar hides elements and adds a hamburger
             menu, and some fonts scale with viewport change.
           </p>
           <h5>Packages</h5>
@@ -186,9 +186,9 @@ export default function BVEPage() {
             through AWS's RDS, S3, SES contact lists, and others.
             <br /> <br />
             To speed up launch, I decided to save the data in S3 as objects
-            straight from the API call rather. On the API Gateway trigger,
-            Lambda processes the body of the message and calls PushObject on the
-            stay upated bucket to log the new email, shown below.
+            straight from the API call. On the API Gateway trigger,
+            Lambda processes the body of the message and calls PutObject on the
+            stay updated bucket to log the new email, shown below.
           </p>
           <img
             src={StayUpdatedAWS}

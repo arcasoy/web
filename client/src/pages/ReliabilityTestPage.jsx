@@ -103,7 +103,7 @@ export default function ReliabilityTestPage() {
             </li>
             <li>Pump tubing wears out after about 72 hours of pumping</li>
             <li>
-              Cyler software not tuned to determine if the pump stalls or stops
+              Cycler software not tuned to determine if the pump stalls or stops
             </li>
             <li>
               Pump rotation resulted in a 1mm linear actuation on another part

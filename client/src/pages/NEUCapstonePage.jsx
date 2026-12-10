@@ -96,7 +96,7 @@ export default function NEUCapstonePage() {
           <p>
             To design an N95 rated mask that interfaces with nasal cannulas to
             provide at-risk individuals the highest level of protection against
-            viruses while accomodating their medical needs.
+            viruses while accommodating their medical needs.
           </p>
         </div>
       </PortPagePanel>
@@ -283,7 +283,7 @@ export default function NEUCapstonePage() {
           <br />
           <p>
             Designing the main body required understanding the design
-            constraints of all subassemblies and accomodating them in the
+            constraints of all subassemblies and accommodating them in the
             design. Due to this, I designed the mask referencing key dimensions,
             such as the thickness of the material used as a mask gasket and the
             Envo filter material dimensions. This allowed for fast iteration
@@ -311,7 +311,7 @@ export default function NEUCapstonePage() {
           <p>
             The N95 mask build was an iterative process, with small-scale tests
             on subassembly functionality informing assembly implementation.
-            Though these tests, feature dimensions and placement in the final
+            Through these tests, feature dimensions and placement in the final
             assembly were determined.
           </p>
           <br />
