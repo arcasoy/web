@@ -90,8 +90,8 @@ const HomePage = forwardRef((props, ref) => {
             style={{ aspectRatio: "1 / 1" }}
           ></StyledHeadshot>
           <h4>
-            I enjoy developing technology that improves how people live, work,
-            and move
+            I develop technology that improves how people live, work, and
+            move
           </h4>
           <div id="about-content">
             <p style={{ textAlign: "left" }}>

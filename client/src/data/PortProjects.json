@@ -84,19 +84,5 @@
       "alt": "Foot Stretcher Finite Element Analysis"
     },
     "path": "/foot-stretcher"
-  },
-  "reliabilityTest": {
-    "category": "hardware",
-    "title": "Reliability Test Design",
-    "skills": [
-      "Mechanical Design",
-      "Systems Engineering",
-      "JavaScript"
-    ],
-    "image": {
-      "src": "portfolioItems/Fresenius/IMG_20190628_114051.png",
-      "alt": "Mechanical Reliability Test Fixture"
-    },
-    "path": "/reliability-test"
   }
 }

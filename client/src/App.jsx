@@ -7,7 +7,6 @@ import "./assets/global.css";
 
 //Import pages
 import HomePage from "./pages/HomePage";
-import ReliabilityTestPage from "./pages/ReliabilityTestPage";
 import NEUCapstonePage from "./pages/NEUCapstonePage";
 import BVEPage from "./pages/BVEPage";
 import PortfolioSitePage from "./pages/PortfolioSitePage";
@@ -27,7 +26,6 @@ function App() {
           <Navbar />
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/reliability-test" element={<ReliabilityTestPage />} />
             <Route path="/foot-stretcher" element={<FootStretcherPage />} />
             <Route path="/neu-capstone" element={<NEUCapstonePage />} />
             <Route path="/bve" element={<BVEPage />} />

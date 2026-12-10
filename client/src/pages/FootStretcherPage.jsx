@@ -100,7 +100,7 @@ export default function FootStretcherPage() {
         <div className="port-page-section-content-center">
           <img
             src={HydrowWithArrows}
-            alt="Reliability fixture with red arrow showing axis of motion"
+            alt="Hydrow rower with arrows pointing to the foot stretchers"
             style={{ maxWidth: "50%" }}
           ></img>
           <figcaption>Hydrow with foot stretchers called out</figcaption>
