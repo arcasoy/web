@@ -41,59 +41,78 @@ function ProductImage({ src, title, alt, source }) {
 
 const sections = [
   {
-    "title": "Rendering and Interaction",
+    "title": "Rendering Performance",
     "paragraphs": [
-      "Motif combines 2D drawings and 3D models in a shared workspace. My initial work focused on how users navigate and interact with this content. I built SVG import and box selection for 2D content and 3D assets, and fixed clipping issues with orthographic cameras and zoom-to-fit behavior.",
-      "The workspace uses a grid to position content relative to a workplane. I worked on project units, progressive grids, and grid origins based on the active workplane, with the grid drawn in its own render pass. Related work included workplane orientation, rotation, and preview materials, along with offscreen rendering fixes for crashes, image orientation, aspect ratios, and memory use.",
-      "Saved views allow users to return to a particular view of a model. I built a view-state manager, then added persistence, clipping and cutting planes, shareable links, and snapshot thumbnails. This also involved fixing section caps and selection highlights."
+      "Motif Review renders multi-gigabyte 3D scenes alongside 2D drawings in the browser. Users were running into blurry image LODs, leaking GPU memory, and instability during bulk uploads. My goal was to keep frame rates interactive and memory stable at that scale.",
+      "I added a targeted queue for LOD requests, throttled image fetches to stay under HTTP/2 stream limits, disposed of Three.js caches when switching boards, and reduced per-frame allocations in the render loop. I also moved the grid into its own render pass. The client now holds interactive frame rates on multi-gigabyte scenes, and the memory leaks on board switching are fixed."
     ]
   },
   {
-    "title": "Performance and Reliability",
+    "title": "Asset Caching",
     "paragraphs": [
-      "Loading images and models repeatedly adds network requests and delays when opening a workspace. To reduce this, I implemented persistent asset caching using IndexedDB. The cache includes cleanup, configurable expiration, and invalidation when a user logs out.",
-      "On the rendering side, I worked on image levels of detail, GPU memory leaks, and stability during bulk uploads. A dedicated queue controls requests for image detail, while request throttling keeps image loading within HTTP/2 stream limits. I also added cleanup for Three.js resources when switching boards or destroying viewers.",
-      "Other performance work included reducing allocations during rendering and fixing animations and idle rendering to avoid unnecessary work. For multiplayer sessions, I updated reconnection behavior to reload the board state after a connection was restored."
+      "Each time a user reopened a project, Motif Review downloaded its images and models again. I was responsible for reducing that repeat cost for users and for our servers.",
+      "I designed a client-side cache in IndexedDB that keeps assets after the first download, expires them with a dynamic max-age, cleans up old entries, and clears on log-out. I paired it with CDN changes. Repeat load times dropped by up to 80%, and server load dropped with them."
     ]
   },
   {
-    "title": "Canvas Tools and Collaboration",
+    "title": "Unit System",
     "paragraphs": [
-      "Project units need to stay consistent from project creation through object editing. I implemented this system across the creation flow and properties panel, including object dimensions and numeric input behavior.",
-      "I also worked on tools for organizing content on the canvas. These included frame creation and titles, placement on active workplanes, thumbnails, axis-constrained movement, and parenting for sketches, images, views, and other assets. Upload placeholders, outlines, rendering fallbacks, and asset replacement provided feedback and controls as assets were added or changed.",
-      "For collaboration, I worked on rich text comments, links, mentions, and saved camera views, including compatibility fixes for the embedded Revit browser. Outside the canvas, this involved organization switching, combined organization and project invitations, authentication, and navigation.",
-      "To track product usage, I set up Amplitude and Fathom analytics and added event tracking. I then refined the tracking to filter bots, distinguish internal usage, and remove personally identifiable information."
+      "Motif Review needed one consistent unit system from project creation through object editing, and several teams had a stake in how it behaved.",
+      "I led the cross-team discussion to settle the behavior, then built the system end to end, including the type system behind it. Every value carries a unit type and is stored in base SI units. A value entered in any unit is converted to SI on input and shown in the project's own units, so a length typed in feet in a metric project is stored and displayed correctly. I connected this to unit selection at project creation, project unit properties, and the unit properties panel. Motif Review relies on it today."
     ]
   },
   {
-    "title": "Views and Documentation",
+    "title": "View State System",
     "paragraphs": [
-      "After becoming a Senior Software Engineer, I expanded saved views and worked on sheets and sheet sets. This included placing and resizing content, reflow, scene-tree integration, comments, and support for 3D content on sheets.",
-      "I later joined the Documentation team, learning Rust while developing features for the next version of Motif. My work included drawing and annotation lines, line patterns, level heads, dimensions, and modeling and detailing toolbars. I also added standalone drafting views, rectangular crops, and visibility overrides.",
-      "Image placement tools included drag-and-drop, snapping, rotation, aspect-ratio locking, and foreground and background controls. Other work covered custom title block authoring and placement, view-tag numbering, bulk classification editing, editable Revit and IFC categories, asset renaming, and floor-plan view controls."
+      "Saved views needed a reliable way to capture and restore exactly what a user was looking at, including the camera and any clipping.",
+      "I built the ViewStates manager as that foundation, then built saved views on top of it: persistence, clipping and cutting planes, shareable deep links, and snapshot thumbnails rendered offscreen. Saved views shipped in Motif Review on this system."
     ]
   },
   {
-    "title": "PDF Processing",
+    "title": "Product Analytics",
     "paragraphs": [
-      "PDF import requires both application tools and backend processing to make document content available in the workspace. I brought the feature to general availability and built the supporting pipeline. Import requests are queued in SQS and processed by a dedicated worker, which accesses files in S3 and produces PNG and SVG output. I also added CI support for development deployments.",
-      "Related features included PDF attachments in chat, a tool for agents to read project PDFs, and APIs for image placement and drawing content. For custom title blocks, I connected authoring and placement with worker ingestion and PDF export.",
-      "I worked on export behavior so that line patterns, model and detail lines, image depth, line caps, and view tags more closely matched their appearance on the canvas. Backend work also included schema changes for clipping-plane transforms and asset styles, and consolidating a separate web application into the Rust project."
+      "I set up Amplitude so the team could see how customers use the product: groups, accounts, asset events, and beta-branch tracking. I later added employee and partner flags to separate internal usage, and tracking for AI upscaling."
     ]
   },
   {
-    "title": "Developer Tools",
+    "title": "Drafting Tools in Rust",
     "paragraphs": [
-      "Alongside product development, I built tools for the team's development workflow. These automated merge-request creation and review, issue lookup, and the addition of behavior-driven tests for existing features. I also built an MCP harness and a worktree proxy that allows coding agents to run parallel development servers.",
-      "For continuous integration, I automated ticket updates after merges, repaired post-merge pipelines, and introduced merge trains. Other work included Windows development support, test-coverage feedback in the editor, dependency upgrades, and separating command handling from image-generation orchestration.",
-      "Using multiple worktrees also meant installing the same project dependencies repeatedly. I designed and rolled out a migration to pnpm across three repositories to support this workflow. On the client project, measured install time dropped from about 52 seconds to 29 seconds. Disk use across ten worktrees dropped from roughly 8.9 GB to 0.73 GB. The migration also added controls for dependency install scripts and newly published packages.",
-      "I documented these workflows and created reusable agent skills and composition tools for the team. This included onboarding instructions and clarifying which skill instructions take precedence."
+      "When I moved to the Documentation team, Motif Design was being built in Rust, which I had not used before. My job was to ship core 2D drafting features while learning the language.",
+      "I built image placement, annotation and dimensioning tools, drafting views, and templatized custom title blocks. Each one supports PDF export, and I exposed image placement and drawing content to Motif's AI agent through agent-facing APIs. These features now make up a core part of Motif Design's drafting toolset."
+    ]
+  },
+  {
+    "title": "PDF Import Pipeline",
+    "paragraphs": [
+      "PDF import in Motif Design needed backend processing before it could reach general availability, and I took ownership of getting it there.",
+      "I built the pipeline end to end. The control plane enqueues jobs to SQS, and a dedicated worker pulls source files from S3 and renders pages to PNG and SVG. I also set up CI for the worker's development deployments. PDF import shipped to general availability, and I then built PDF attachments in chat and an agent tool that reads a project's PDFs on top of it."
+    ]
+  },
+  {
+    "title": "Agent Harness",
+    "paragraphs": [
+      "Coding agents could edit our code but could not see what the app was doing at runtime, so they could not confirm a bug fix or a performance change. I set out to give them that visibility.",
+      "I built an MCP server whose tools return the live scene graph, scene state, and Chrome DevTools Protocol performance data. I added a worktree proxy so parallel agents can each run their own dev server. Agents can now reproduce bugs, fix them, and verify performance improvements against real measurements."
+    ]
+  },
+  {
+    "title": "pnpm Migration",
+    "paragraphs": [
+      "Parallel agentic development meant running many git worktrees at once. With Yarn, every worktree needed its own slow install and its own copy of dependencies. I owned fixing this across three repositories.",
+      "I wrote the technical design doc, got approval from the Frontend Guild, and rolled out pnpm in two stages: Yarn to pnpm 9, then pnpm 11 with Node 24. On the web client, installs went from 52.3 s to 29.4 s (1.78x faster), and disk use at 10 worktrees went from 8.91 GB to 0.73 GB (about 12x less), because pnpm's shared store stays flat as worktrees are added. The pnpm 11 stage also protected us against the Shai-Hulud npm worm: install scripts are off by default, and new releases wait 24 hours before they can be installed."
+    ]
+  },
+  {
+    "title": "Team Throughput",
+    "paragraphs": [
+      "On the Documentation team, I wanted AI tooling to raise the whole team's output, not only mine.",
+      "I built composable skills infrastructure for our coding agents: skill composition, a map of how skills relate, and skills for clearing worktrees and explaining the codebase. I also wrote onboarding docs so the rest of the team could use them. After I joined, the team's merge request volume, excluding my own, grew 137%, compared with 78% and 85% on other teams."
     ]
   },
   {
     "title": "Mentoring",
     "paragraphs": [
-      "I helped onboard engineers to the Three.js rendering stack and application architecture through code reviews, graphics workshops, and technical documentation. As I built new tools and systems, I also documented how they worked so other engineers could use and maintain them."
+      "Before moving teams, I onboarded new engineers to the web client, walking them through the Three.js rendering stack and the codebase architecture. I also review merge requests and contributed to a graphics workshop."
     ]
   }
 ];
@@ -123,11 +142,11 @@ export default function MotifPage() {
             </div>
           </div>
           <p>
-            Motif is a shared workspace for 2D drawings and 3D models. I joined
-            as a Software Engineer in June 2024 and was promoted to Senior
-            Software Engineer in April 2026. My work includes the rendering
-            system, canvas and documentation tools, PDF processing, and tools
-            for the development team.
+            Motif is a browser-based workspace for 2D drawings and 3D models,
+            used by architecture, engineering, and construction teams. I've built
+            many features in this performance-sensitive environment, in React
+            and Three.js for Motif Review and in Rust and WebAssembly for Motif
+            Design.
           </p>
         </div>
       </PortPagePanel>
@@ -138,15 +157,20 @@ export default function MotifPage() {
         <h3 className="port-page-section-title">Product Overview</h3>
         <div style={{ width: "100%", maxWidth: "1200px", margin: "0 auto" }}>
           <p>
-            The demo below shows Motif's shared 2D and 3D workspace, built by
-            the Motif team. The following sections describe my work on the
-            application and its supporting systems.
+            The demo below, made by Motif, shows the shared 2D and 3D canvas.
+            The sections after it describe my part of the work.
           </p>
           <ProductDemo
             title="Exploring the shared 2D and 3D canvas"
             src={"https://dms.licdn.com/playlist/vid/v2/D5605AQEk8a1r23mkqA/mp4-720p-30fp-crf28/B56Zb.009HH4BQ-/0/1748031987112?e=2147483647&v=beta&t=V8vEWy8Sb8syqYVQBD9VhZKk0UYGmnxOcrNbbzP-IQQ"}
             poster={"https://media.licdn.com/dms/image/v2/D5605AQEk8a1r23mkqA/videocover-high/B56Zb.009HH4Bs-/0/1748031985437?e=2147483647&v=beta&t=fKi3x9HXfMPVqAnRCmOQ_nomheZW_aundxvhxbIIuFA"}
             source="https://www.linkedin.com/posts/buildwithmotif_bim-aec-designcollaboration-activity-7333144982599467009-Tx5K"
+          />
+          <ProductImage
+            title="Comments in context"
+            alt="Architectural drawing with a discussion between an architect and engineer in Motif's comments panel"
+            src="https://cdn.prod.website-files.com/6a8625fd32fc615c2359e2cb/6a9ebe9a221a825a42546ea7_Centralize%20feedback.webp"
+            source="https://motif.io/review/sheet-review"
           />
         </div>
       </PortPagePanel>
@@ -155,15 +179,7 @@ export default function MotifPage() {
           <h3 className="port-page-section-title">{title}</h3>
           <div className="port-page-section-content-offset">
             {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            {title === "Canvas Tools and Collaboration" && (
-              <ProductImage
-                title="Comments in context"
-                alt="Architectural drawing with a discussion between an architect and engineer in Motif's comments panel"
-                src="https://cdn.prod.website-files.com/6a8625fd32fc615c2359e2cb/6a9ebe9a221a825a42546ea7_Centralize%20feedback.webp"
-                source="https://motif.io/review/sheet-review"
-              />
-            )}
-            {title === "Views and Documentation" && (
+            {title === "Drafting Tools in Rust" && (
               <ProductImage
                 title="Drawing review and annotation"
                 alt="Exploded building drawing in Motif with annotation tools and a collaborator's markup"

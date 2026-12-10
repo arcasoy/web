@@ -67,14 +67,13 @@ export default function DoverPage() {
         <h3 className="port-page-section-title">glTF Pipeline</h3>
         <div className="port-page-section-content-offset">
           <p>
-            Many products in Dover's product line rely on{" "}
-            <a href="https://github.com/KhronosGroup/glTF">glTFs</a>, a 3D asset
+            Many products in Dover's product line rely on glTFs, a 3D asset
             transmission format. To create scalable conversion, compression, and
             decoration logic, I architected and created the glTF Pipeline.
             <br /> <br />
             The system was created on AWS, but the concepts apply to any
             serverless platform. API Requests are sent through an API Gateway,
-            which checks authorization and passses the request to a Lambda,
+            which checks authorization and passes the request to a Lambda,
             called the glTF Orchestrator.
             <br /> <br />
             The glTF Orchestrator processes the API request body, which
@@ -95,12 +94,7 @@ export default function DoverPage() {
         <h3 className="port-page-section-title">SpecView</h3>
         <div className="port-page-section-content-offset">
           <p>
-            <a href="https://platform-uat.cdsvisual.net/">SpecView</a> is a glTF
-            model viewer{" "}
-            <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components">
-              Web Component
-            </a>
-            . The product allows users to upload 3D assets and configure the
+            SpecView is a glTF model viewer Web Component. The product allows users to upload 3D assets and configure the
             viewer's features to fit their exact needs such as enabling standard
             features in the glTF format, such as animations, while providing
             extended functionality including measurements, annotations, view
@@ -108,10 +102,7 @@ export default function DoverPage() {
             <br /> <br />
             This product is built on top of an internal tool, the Visualizer,
             which generalizes viewing 3D models. The Visualizer is created in
-            React, utililzing <a href="https://threejs.org/">
-              ThreeJs
-            </a> and{" "}
-            <a href="https://github.com/pmndrs/react-three-fiber">R3F</a>,
+            React, utilizing ThreeJs and R3F,
             amongst other 3D libraries, and bundled into both a Web Component
             and an NPM library using RollUp.
             <br />
