@@ -12,15 +12,17 @@ const StyledDiv = styled.div`
   aspect-ratio: 1 / 1;
   position: relative;
   overflow: hidden;
+  /* Keep any painting (including the overlay's) clipped to this card. */
+  isolation: isolate;
+  clip-path: inset(0);
 
-  :not(:hover) > div {
-    visibility: hidden;
-    opacity: 0;
-  }
-
+  /* Cards land on fractional pixels (1fr grid columns), and Chrome can leave
+     a 1px strip of a hidden layer's background visible just past the card
+     edge until a repaint. So the overlay has no background at all until
+     hover: when idle there is nothing dark to leak on any edge. */
   :hover > div {
-    visibility: visible;
     opacity: 1;
+    background-color: rgba(0, 0, 0, 0.5);
   }
 `;
 
@@ -28,7 +30,11 @@ const HoverTextStyledDiv = styled.div`
   position: absolute;
   inset: 0;
   z-index: 5;
-  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  background-color: transparent;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease;
 
   display: flex;
   justify-content: center;
