@@ -43,7 +43,8 @@ const StyledNavbar = styled.div`
     padding: 0.25em;
   }
 
-  #nav-logo, #nav-balance-logo {
+  #nav-logo,
+  #nav-balance-logo {
     width: 60px;
     height: 60px;
     padding-inline: 23px;
@@ -82,7 +83,7 @@ const StyledNavbar = styled.div`
   }
 
   .nav-item:hover {
-    color: #FC6238;
+    color: #fc6238;
     transition: color 500ms;
   }
 
@@ -190,11 +191,7 @@ export default function Navbar(props) {
       <div id="nav-flex-elements">
         <div id="nav-mobile-top">
           <a href="/" id="nav-logo-link">
-            <img
-              src={logo}
-              id="nav-logo"
-              alt="Alex Arcasoy AA monogram"
-            ></img>
+            <img src={logo} id="nav-logo" alt="Alex Arcasoy AA monogram"></img>
           </a>
           <HamburgerButton />
         </div>

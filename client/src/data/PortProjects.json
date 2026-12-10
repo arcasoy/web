@@ -1,4 +1,19 @@
 {
+  "Nonyxa": {
+    "category": "software",
+    "title": "Nonyxa",
+    "skills": [
+      "React Native",
+      "Computer Vision",
+      "AI Agents"
+    ],
+    "image": {
+      "src": "portfolioItems/Nonyxa/NonyxaIcon.svg",
+      "alt": "Nonyxa app icon",
+      "scale": 0.75
+    },
+    "path": "/nonyxa"
+  },
   "Motif": {
     "category": "software",
     "title": "Motif",

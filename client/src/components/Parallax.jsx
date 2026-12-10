@@ -12,7 +12,9 @@ import wavy from "../assets/images/parallax/maarten-deckers-T5nXYXCf50I-unsplash
 import edge from "../assets/images/parallax/edge-hudson-yards.webp";
 
 const StyledBanner = styled(ParallaxBanner)`
-  ${(props) => props.$volcano && `
+  ${(props) =>
+    props.$volcano &&
+    `
     background: #B8BAB7;
   `}
 `;
@@ -28,7 +30,9 @@ const StyledNameDiv = styled.div`
   left: 50%;
   transform: translate(-50%, -50%);
 
-  ${(props) => props.$volcano && `
+  ${(props) =>
+    props.$volcano &&
+    `
     top: 50%;
     background: transparent;
     color: ${props.theme.colors.heading};
@@ -53,24 +57,26 @@ export default function Parallax(props) {
     <>
       <StyledBanner
         $volcano={props.volcano}
-        layers={[{
-          image,
-          ...(props.volcano
-            ? {
-                // Start flush with the banner; reveal the parallax offset on scroll.
-                translateY: ["0px", "80px"],
-                startScroll: 0,
-                endScroll: 800,
-                expanded: false,
-                style: { backgroundPosition: "center top", bottom: "-80px" },
-              }
-            : {
-                speed: 15,
-                ...(props.bgPosition && {
-                  style: { backgroundPosition: props.bgPosition },
+        layers={[
+          {
+            image,
+            ...(props.volcano
+              ? {
+                  // Start flush with the banner; reveal the parallax offset on scroll.
+                  translateY: ["0px", "80px"],
+                  startScroll: 0,
+                  endScroll: 800,
+                  expanded: false,
+                  style: { backgroundPosition: "center top", bottom: "-80px" },
+                }
+              : {
+                  speed: 15,
+                  ...(props.bgPosition && {
+                    style: { backgroundPosition: props.bgPosition },
+                  }),
                 }),
-              }),
-        }]}
+          },
+        ]}
         style={
           props.aspectRatio
             ? { aspectRatio: `${props.aspectRatio} / 1` }

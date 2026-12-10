@@ -19,6 +19,7 @@ import Footer from "./components/Footer";
 import FootStretcherPage from "./pages/FootStretcherPage";
 import DoverPage from "./pages/DoverPage";
 import MotifPage from "./pages/MotifPage";
+import NonyxaPage from "./pages/NonyxaPage";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
             <Route path="/portfolio" element={<PortfolioSitePage />} />
             <Route path="/dover" element={<DoverPage />} />
             <Route path="/motif" element={<MotifPage />} />
+            <Route path="/nonyxa" element={<NonyxaPage />} />
           </Routes>
         </BrowserRouter>
         <Footer />
