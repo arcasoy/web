@@ -114,7 +114,7 @@ const HomePage = forwardRef((props, ref) => {
           </div>
         </div>
       </HomePanel>
-      <Parallax imgPath="maarten-deckers-T5nXYXCf50I-unsplash.jpg" />
+      <Parallax imgPath="edge-hudson-yards.webp" bgPosition="center top" />
       <HomePanel id="portfolioPanel">
         <h2>Portfolio</h2>
         <StyledPanelP>
@@ -122,7 +122,7 @@ const HomePage = forwardRef((props, ref) => {
         </StyledPanelP>
         <PortPanelCardViewer />
       </HomePanel>
-      <Parallax imgPath="edge-hudson-yards.webp" bgPosition="center top" />
+      <Parallax imgPath="umbrella-tree-wide.webp" />
       <HomePanel id="contactPanel">
         <h2>Contact</h2>
         <form
