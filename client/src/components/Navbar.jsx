@@ -12,10 +12,11 @@ import scrollToSection from "../utils/scrollToSection";
 import logo from "../assets/images/AA-light.svg";
 
 // Header links. To add one, add an entry here and give the target element
-// that id. sectionId null scrolls to the top of the page.
+// that id. sectionId null scrolls to the top of the page. align "center"
+// centers the target on screen instead of putting it under the navbar.
 const NAV_SECTIONS = [
   { label: "Home", sectionId: null },
-  { label: "Resume", sectionId: "resumePanel" },
+  { label: "Resume", sectionId: "resumeButton", align: "center" },
   { label: "Portfolio", sectionId: "portfolioPanel" },
   { label: "Contact", sectionId: "contactPanel" },
 ];
@@ -170,11 +171,11 @@ export default function Navbar(props) {
     if (toggle) toggle.checked = false;
   };
 
-  const handleNavClick = (e, sectionId) => {
+  const handleNavClick = (e, sectionId, align) => {
     e.preventDefault();
     closeMobileMenu();
     if (pathname !== "/") navigate("/");
-    scrollToSection(sectionId);
+    scrollToSection(sectionId, { align });
   };
 
   useEffect(() => {
@@ -198,12 +199,12 @@ export default function Navbar(props) {
           <HamburgerButton />
         </div>
         <div id="nav-links" className="nav-links-class hamburgerHide">
-          {NAV_SECTIONS.map(({ label, sectionId }) => (
+          {NAV_SECTIONS.map(({ label, sectionId, align }) => (
             <a
               key={label}
               href={sectionId ? `/#${sectionId}` : "/"}
               className="nav-item"
-              onClick={(e) => handleNavClick(e, sectionId)}
+              onClick={(e) => handleNavClick(e, sectionId, align)}
             >
               <p className="nav-item">{label}</p>
             </a>

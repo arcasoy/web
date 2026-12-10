@@ -26,16 +26,14 @@ const HomePanel = styled.div`
   }
 
   > p:last-child,
-  #about-content > p:last-child {
+  #about-content > p:last-child,
+  #about-content > p:has(+ #resumeButton:last-child) {
     text-box: trim-end cap alphabetic;
   }
 
-  &#resumePanel > h2 {
-    margin-bottom: 8px;
-  }
-
-  &#resumePanel > button {
-    margin-top: 0;
+  #resumeButton {
+    display: block;
+    margin: 32px auto 0;
   }
 
   .port-panel-cards-wrapper {

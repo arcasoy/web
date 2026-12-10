@@ -105,19 +105,16 @@ const HomePage = forwardRef((props, ref) => {
               of work, I enjoy cycling, travel, photography, weightlifting,
               music, and snowboarding.
             </p>
+            <StyledButton
+              id="resumeButton"
+              onClick={() => window.open(resume, "_blank", "noopener,noreferrer")}
+            >
+              View Resume
+            </StyledButton>
           </div>
         </div>
       </HomePanel>
       <Parallax imgPath="maarten-deckers-T5nXYXCf50I-unsplash.jpg" />
-      <HomePanel id="resumePanel">
-        <h2>Resume</h2>
-        <StyledButton
-          onClick={() => window.open(resume, "_blank", "noopener,noreferrer")}
-        >
-          View
-        </StyledButton>
-      </HomePanel>
-      <Parallax />
       <HomePanel id="portfolioPanel">
         <h2>Portfolio</h2>
         <StyledPanelP>

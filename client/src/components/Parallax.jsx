@@ -10,7 +10,6 @@ import volcano from "../assets/images/parallax/volcano-nosky.webp";
 import mit from "../assets/images/parallax/wenhao-ryan-zGx9P250WaE-unsplash.jpg";
 import wavy from "../assets/images/parallax/maarten-deckers-T5nXYXCf50I-unsplash.jpg";
 import edge from "../assets/images/parallax/edge-hudson-yards.webp";
-import defaultImg from "../assets/images/parallax/thisisengineering-raeng-nyAzMQ6Ejgs-unsplash.jpg";
 
 const StyledBanner = styled(ParallaxBanner)`
   ${(props) => props.$volcano && `
@@ -91,7 +90,3 @@ export default function Parallax(props) {
     </>
   );
 }
-
-Parallax.defaultProps = {
-  imgPath: defaultImg,
-};
