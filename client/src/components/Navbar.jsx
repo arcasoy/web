@@ -2,18 +2,14 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import styled from "styled-components";
-import ReactModal from "react-modal";
 
 //Import Components
-import StyledButton from "../components/Button";
 import HamburgerButton from "./HamburgerButton";
 
 import scrollToSection from "../utils/scrollToSection";
 
 // Import assets
-import theme from "../assets/theme";
 import logo from "../assets/images/AA-light.svg";
-import StayUpdatedLogo from "../assets/images/AA-light.svg";
 
 // Header links. To add one, add an entry here and give the target element
 // that id. sectionId null scrolls to the top of the page.
@@ -138,62 +134,15 @@ const StyledNavbar = styled.div`
   }
 `;
 
-// React Modal
-const ReactModalStyles = {
-  overlay: {
-    zIndex: 20,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
-  },
-  content: {
-    top: "0",
-    bottom: "0",
-    left: "0",
-    right: "0",
-    width: "90%",
-    maxWidth: "500px",
-    //aspectRatio: "16/9",
-    maxHeight: "40%",
-    overflow: "auto",
-    borderWidth: "10px",
-    borderColor: "#FC6238",
-    margin: "auto",
-    padding: "0px",
-    backgroundColor: theme.colors.darkGray,
-
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center",
-    zIndex: 25,
-  },
-};
-
-const StayUpdatedEmailStyle = {
-  background: "transparent",
-  color: theme.colors.bodyText,
-  border: "solid",
-  borderColor: theme.colors.border,
-  padding: "0.5rem",
-  margin: "5px 0px",
-  borderWidth: "1px",
-  maxWidth: "50%",
-  fontFamily: "Futura",
-  fontSize: "18px",
-};
-
 export default function Navbar(props) {
-  const [modalOpen, setModalOpen] = useState(false);
   const [windowWidth, setWindowWidth] = useState(0);
 
   const navRef = useRef(null);
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  //Stay Updated form state
-  const [stayUpdatedEmail, setStayUpdatedEmail] = useState("");
-
-  // Publish the navbar's live height as --nav-height. global.css uses it for
-  // scroll-padding-top, so every scroll lands just below the navbar.
+  // Publish the navbar's live height as --nav-height. scrollToSection reads it
+  // so header links land just below the navbar.
   useEffect(() => {
     const nav = navRef.current;
     const publish = () =>
@@ -235,40 +184,6 @@ export default function Navbar(props) {
     }
   }, [windowWidth]);
 
-  const handleModalOpen = () => {
-    setModalOpen(true);
-  };
-
-  const handleModalClose = () => {
-    setModalOpen(false);
-  };
-
-  const handleStayUpdatedSubmit = async (e) => {
-    e.preventDefault();
-    console.log(e);
-
-    try {
-      let res = await fetch(
-        "https://xu574u0gvl.execute-api.us-east-1.amazonaws.com/default/portfolioNewSubscriber",
-        {
-          method: "POST",
-          body: JSON.stringify({
-            email: stayUpdatedEmail,
-          }),
-        }
-      );
-      let resJson = await res.json();
-      if (res.status === 200) {
-        setStayUpdatedEmail("Email Saved!");
-      } else {
-        setStayUpdatedEmail("An error occured");
-      }
-    } catch (err) {
-      console.log(err);
-    }
-    document.forms["modal-form"].reset();
-  };
-
   return (
     <StyledNavbar id="main-nav" ref={navRef}>
       <div id="nav-flex-elements">
@@ -293,9 +208,6 @@ export default function Navbar(props) {
               <p className="nav-item">{label}</p>
             </a>
           ))}
-          <button onClick={handleModalOpen} className="nav-item">
-            Stay Updated
-          </button>
         </div>
         <img
           src={logo}
@@ -303,49 +215,6 @@ export default function Navbar(props) {
           alt="Alex Arcasoy AA monogram"
         ></img>
       </div>
-      <ReactModal
-        isOpen={modalOpen}
-        appElement={document.getElementsByClassName("App")}
-        onRequestClose={handleModalClose}
-        shouldCloseOnOverlayClick={true}
-        shouldCloseOnEsc={true}
-        closeTimeoutMS={150}
-        style={ReactModalStyles}
-      >
-        <img
-          src={StayUpdatedLogo}
-          alt="Alex's logo"
-          style={{
-            position: "absolute",
-            margin: "auto",
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-            opacity: "0.5",
-          }}
-        ></img>
-        <h4 style={{ color: theme.colors.heading, zIndex: 10, textAlign: "center" }}>
-          Stay Updated
-        </h4>
-        <p style={{ color: theme.colors.bodyText, textAlign: "center", zIndex: 10 }}>
-          Add your email to hear about Alex's project and website updates!
-        </p>
-        <form
-          style={{ display: "block", zIndex: 10, textAlign: "center" }}
-          onSubmit={handleStayUpdatedSubmit}
-          id="modal-form"
-          name="modal-form"
-        >
-          <input
-            type="text"
-            placeholder="Email"
-            style={StayUpdatedEmailStyle}
-            value={stayUpdatedEmail}
-            onChange={(e) => setStayUpdatedEmail(e.target.value)}
-          ></input>
-          <StyledButton type="submit">Submit</StyledButton>
-        </form>
-      </ReactModal>
     </StyledNavbar>
   );
 }
