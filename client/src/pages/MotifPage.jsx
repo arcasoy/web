@@ -140,10 +140,10 @@ const groups = [
     subtitle: "Documentation team, Rust and WebAssembly",
     subsections: [
       {
-        title: "Drafting Tools in Rust",
+        title: "Documentation Tools in Rust",
         paragraphs: [
-          "When I moved to the Documentation team, Motif Design was being built in Rust, which I had not used before. My job was to ship core 2D drafting features while learning the language.",
-          "I built image placement, annotation and dimensioning tools, drafting views, and templatized custom title blocks. Each one supports WYSIWYG PDF export, so the sheets a team sees on screen are exactly the sheets they issue for permitting and construction. I also exposed each feature to Motif's AI agent through agent-facing APIs, so the agent can use these tools on a user's drawings. These features now make up a core part of Motif Design's drafting toolset.",
+          "Motif Design is built on a Rust-based entity component system (ECS) and runs in the browser through WebAssembly. On the Documentation team, I shipped the features teams use to produce construction documents.",
+          "I built image placement, annotation and dimensioning tools, drafting views, and templatized custom title blocks. Each one supports WYSIWYG PDF export, so the sheets a team sees on screen are exactly the sheets they issue for permitting and construction. I also exposed each feature to Motif's AI agent through agent-facing APIs, so the agent can use these tools on a user's drawings. These features now make up a core part of Motif Design's documentation toolset.",
         ],
       },
       {
@@ -279,7 +279,7 @@ export default function MotifPage() {
                 ))}
                 {stats && <Stats items={stats} />}
                 {subTitle === "Agent Harness" && <MotifAgentHarness />}
-                {subTitle === "Drafting Tools in Rust" && (
+                {subTitle === "Documentation Tools in Rust" && (
                   <LoopVideo
                     src={MotifViews}
                     poster={MotifViewsPoster}
