@@ -147,13 +147,6 @@ const groups = [
         ],
       },
       {
-        title: "PDF Import Pipeline",
-        paragraphs: [
-          "PDF import in Motif Design needed backend processing before it could reach general availability, and I took ownership of getting it there.",
-          "I built the pipeline end to end. The control plane enqueues jobs to SQS, and a dedicated worker pulls source files from S3 and renders pages to PNG and SVG. I also set up CI for the worker's development deployments. PDF import shipped to general availability, and I then built PDF attachments in chat and an agent tool that reads a project's PDFs on top of it.",
-        ],
-      },
-      {
         title: "pnpm Migration",
         paragraphs: [
           "Parallel agentic development meant running many git worktrees at once. With Yarn, every worktree needed its own slow install and its own copy of dependencies.",
