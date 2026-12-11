@@ -2,7 +2,7 @@ import React, { useState, forwardRef } from "react";
 import styled from "styled-components";
 
 //Import assets
-import headshot from "../assets/images/headshot.jpg";
+import headshot from "../assets/images/headshot.webp";
 import resume from "../assets/Alexander Arcasoy Resume.pdf";
 
 //Import components
