@@ -156,8 +156,8 @@ const groups = [
       {
         title: "pnpm Migration",
         paragraphs: [
-          "Parallel agentic development meant running many git worktrees at once. With Yarn, every worktree needed its own slow install and its own copy of dependencies. I owned fixing this across three repositories, covering both Motif Review and Motif Design.",
-          "I wrote the technical design doc, got approval from the Frontend Guild, and rolled out pnpm in two stages: Yarn to pnpm 9, then pnpm 11 with Node 24. On the web client, installs went from 52.3 s to 29.4 s (1.78x faster), and disk use at 10 worktrees went from 8.91 GB to 0.73 GB (about 12x less), because pnpm's shared store stays flat as worktrees are added. The pnpm 11 stage also protected us against the Shai-Hulud npm worm: install scripts are off by default, and new releases wait 24 hours before they can be installed.",
+          "Parallel agentic development meant running many git worktrees at once. With Yarn, every worktree needed its own slow install and its own copy of dependencies.",
+          "I moved Motif Review and Motif Design to pnpm, whose shared store keeps disk use flat as worktrees are added. On the web client, installs went from 52.3 s to 29.4 s, and disk use at 10 worktrees dropped from 8.91 GB to 0.73 GB. The move also hardened our installs during the Shai-Hulud npm worm attacks: install scripts are off by default, and new releases wait 24 hours before they can be installed.",
         ],
         stats: [
           ["1.78x", "faster installs"],
