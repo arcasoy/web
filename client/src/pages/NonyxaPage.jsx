@@ -201,6 +201,8 @@ export default function NonyxaPage() {
           <div style={figureRow}>
             <figure style={figure}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={CheckIn}
                 alt="Hand landmarks tracked on the live camera preview"
                 style={screenshot}
@@ -209,6 +211,8 @@ export default function NonyxaPage() {
             </figure>
             <figure style={figure}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={Comparison}
                 alt="A cropped fingertip compared with the previous check-in"
                 style={screenshot}
@@ -275,6 +279,8 @@ export default function NonyxaPage() {
             </div>
             <figure style={sideFigure}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={Milestones}
                 alt="Home screen with a milestone badge and the Nyxa coach card"
                 style={screenshot}
@@ -330,6 +336,8 @@ export default function NonyxaPage() {
           <div style={figureRow}>
             <figure style={figure}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={LogHabits}
                 alt="Log Urge sheet with feeling and activity tags"
                 style={screenshot}
@@ -338,6 +346,8 @@ export default function NonyxaPage() {
             </figure>
             <figure style={figure}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={Insights}
                 alt="Insights showing when damage happens during the day"
                 style={screenshot}

@@ -123,11 +123,10 @@ export default function DoverPage() {
             instructions, built on the Visualizer. Admins decorate a glTF model
             with step-by-step animations, annotations, lighting, and material
             and texture changes. Workers then learn assembly steps from those
-            models on the manufacturing floor, and the app tracks their
-            progress and answers to questions.
-            <br /> <br />
-            I developed 3D features for Mentor using React, Node.js, CosmosDB,
-            S3, and TypeScript.
+            models on the manufacturing floor, and the app tracks their progress
+            and answers to questions.
+            <br /> <br />I developed 3D features for Mentor using React,
+            Node.js, CosmosDB, S3, and TypeScript.
           </p>
         </div>
       </PortPagePanel>

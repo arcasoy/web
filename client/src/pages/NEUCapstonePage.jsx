@@ -5,21 +5,21 @@ import React, { useEffect } from "react";
 import PortPagePanel from "../components/PortPagePanel";
 
 // Import assets
-import MaskTransparent from "../assets/images/portfolioItems/NEUCapstone/Cannula  Transp.png";
+import MaskTransparent from "../assets/images/portfolioItems/NEUCapstone/Cannula  Transp.webp";
 import BrainstormBarbed from "../assets/images/portfolioItems/NEUCapstone/barbed.png";
 import BrainstormOxo from "../assets/images/portfolioItems/NEUCapstone/oxopop.png";
 import BrainstormCompliant from "../assets/images/portfolioItems/NEUCapstone/compliant circle.png";
 import BrainstormIris from "../assets/images/portfolioItems/NEUCapstone/iris.png";
-import BrainstormLever from "../assets/images/portfolioItems/NEUCapstone/lever mask.png";
+import BrainstormLever from "../assets/images/portfolioItems/NEUCapstone/lever mask.webp";
 import BrainstormOrings from "../assets/images/portfolioItems/NEUCapstone/orings.png";
 import BrainstormOpening from "../assets/images/portfolioItems/NEUCapstone/openablemask.png";
 import EnvoMask from "../assets/images/portfolioItems/NEUCapstone/envo.jpg";
-import AirProMask from "../assets/images/portfolioItems/NEUCapstone/HEPAMask.png";
+import AirProMask from "../assets/images/portfolioItems/NEUCapstone/HEPAMask.webp";
 import N95OxygenMask from "../assets/images/portfolioItems/NEUCapstone/o2n95combo.jpg";
-import MaskFeatures from "../assets/images/portfolioItems/NEUCapstone/features.png";
-import MaskAlone from "../assets/images/portfolioItems/NEUCapstone/mask alone.png";
-import MaskMold from "../assets/images/portfolioItems/NEUCapstone/MaskMold.jpg";
-import AssembledMaskMold from "../assets/images/portfolioItems/NEUCapstone/AssembledMaskMoldEdited.jpg";
+import MaskFeatures from "../assets/images/portfolioItems/NEUCapstone/features.webp";
+import MaskAlone from "../assets/images/portfolioItems/NEUCapstone/mask alone.webp";
+import MaskMold from "../assets/images/portfolioItems/NEUCapstone/MaskMold.webp";
+import AssembledMaskMold from "../assets/images/portfolioItems/NEUCapstone/AssembledMaskMoldEdited.webp";
 import FinalReportPDF from "../assets/images/portfolioItems/NEUCapstone/N95 Nasal Cannula Capstone 2 Final Report.pdf";
 
 export default function NEUCapstonePage() {
@@ -144,30 +144,44 @@ export default function NEUCapstonePage() {
             }}
           >
             <img
+              loading="lazy"
+              decoding="async"
               src={BrainstormCompliant}
               alt="Brainstormed design based on an internal compliant mechanism with a lock"
             ></img>
             <img
+              loading="lazy"
+              decoding="async"
               src={BrainstormOxo}
               alt="Brainstormed design based on Oxo Pop compliant mechanisms"
             ></img>
             <img
+              loading="lazy"
+              decoding="async"
               src={BrainstormLever}
               alt="Brainstormed design with a hinge"
             ></img>
             <img
+              loading="lazy"
+              decoding="async"
               src={BrainstormOrings}
               alt="Brainstormed design with locking rings"
             ></img>
             <img
+              loading="lazy"
+              decoding="async"
               src={BrainstormOpening}
               alt="Brainstormed design based on a separating and resealable mask material"
             ></img>
             <img
+              loading="lazy"
+              decoding="async"
               src={BrainstormIris}
               alt="Brainstormed design based on Iris compliant mechanism"
             ></img>
             <img
+              loading="lazy"
+              decoding="async"
               src={BrainstormBarbed}
               alt="Brainstormed design based on barbed tube fittings"
             ></img>
@@ -218,7 +232,12 @@ export default function NEUCapstonePage() {
                 flex: "1 1 0",
               }}
             >
-              <img src={EnvoMask} alt="Envo Mask"></img>
+              <img
+                loading="lazy"
+                decoding="async"
+                src={EnvoMask}
+                alt="Envo Mask"
+              ></img>
               <figcaption style={{ textAlign: "center", maxWidth: "75%" }}>
                 Envo Mask
               </figcaption>
@@ -231,7 +250,12 @@ export default function NEUCapstonePage() {
                 flex: "1 1 0",
               }}
             >
-              <img src={AirProMask} alt="AirPro Mask"></img>
+              <img
+                loading="lazy"
+                decoding="async"
+                src={AirProMask}
+                alt="AirPro Mask"
+              ></img>
               <figcaption style={{ textAlign: "center", maxWidth: "75%" }}>
                 AirPro Mask
               </figcaption>
@@ -244,7 +268,12 @@ export default function NEUCapstonePage() {
                 flex: "1 1 0",
               }}
             >
-              <img src={N95OxygenMask} alt="Combination N95 Oxygen Mask"></img>
+              <img
+                loading="lazy"
+                decoding="async"
+                src={N95OxygenMask}
+                alt="Combination N95 Oxygen Mask"
+              ></img>
               <figcaption style={{ textAlign: "center", maxWidth: "75%" }}>
                 N95 Oxygen Mask
               </figcaption>
@@ -300,7 +329,12 @@ export default function NEUCapstonePage() {
           <br />
         </div>
         <div className="port-page-section-content-center">
-          <img src={MaskFeatures} alt="Mask Features highlighted"></img>
+          <img
+            loading="lazy"
+            decoding="async"
+            src={MaskFeatures}
+            alt="Mask Features highlighted"
+          ></img>
           <figcaption>Mask Features</figcaption>
         </div>
       </PortPagePanel>
@@ -325,7 +359,12 @@ export default function NEUCapstonePage() {
           <br />
         </div>
         <div className="port-page-section-content-center">
-          <img src={MaskAlone} alt="SLA printed mask body"></img>
+          <img
+            loading="lazy"
+            decoding="async"
+            src={MaskAlone}
+            alt="SLA printed mask body"
+          ></img>
           <figcaption>SLA printed mask body</figcaption>
           <p>
             To create the face seal, I surfaced a negative of the SolidWorks
@@ -334,12 +373,22 @@ export default function NEUCapstonePage() {
             Smooth-On Dragon Skin Silicone Shore 30A to create the face seal.
           </p>
           <br />
-          <img src={MaskMold} alt="Core and cavity of face seal mold"></img>
+          <img
+            loading="lazy"
+            decoding="async"
+            src={MaskMold}
+            alt="Core and cavity of face seal mold"
+          ></img>
           <figcaption>Core and cavity of face seal mold</figcaption>
 
           <br />
 
-          <img src={AssembledMaskMold} alt="Assembled face seal mold"></img>
+          <img
+            loading="lazy"
+            decoding="async"
+            src={AssembledMaskMold}
+            alt="Assembled face seal mold"
+          ></img>
           <figcaption>Assembled face seal mold</figcaption>
 
           <p>

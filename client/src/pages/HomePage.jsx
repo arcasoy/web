@@ -17,7 +17,7 @@ const StyledHeadshot = styled.img`
   object-position: center;
   border-radius: 100%;
   border: solid;
-  border-color: #FC6238;
+  border-color: #fc6238;
   border-width: 7.5px;
 
   width: 45%;
@@ -90,8 +90,7 @@ const HomePage = forwardRef((props, ref) => {
             style={{ aspectRatio: "1 / 1" }}
           ></StyledHeadshot>
           <h4>
-            I develop technology that improves how people live, work, and
-            move
+            I develop technology that improves how people live, work, and move
           </h4>
           <div id="about-content">
             <p style={{ textAlign: "left" }}>
@@ -107,7 +106,9 @@ const HomePage = forwardRef((props, ref) => {
             </p>
             <StyledButton
               id="resumeButton"
-              onClick={() => window.open(resume, "_blank", "noopener,noreferrer")}
+              onClick={() =>
+                window.open(resume, "_blank", "noopener,noreferrer")
+              }
             >
               View Resume
             </StyledButton>
@@ -117,9 +118,7 @@ const HomePage = forwardRef((props, ref) => {
       <Parallax imgPath="edge-hudson-yards.webp" bgPosition="center top" />
       <HomePanel id="portfolioPanel">
         <h2>Portfolio</h2>
-        <StyledPanelP>
-          Click a project to read its case study
-        </StyledPanelP>
+        <StyledPanelP>Click a project to read its case study</StyledPanelP>
         <PortPanelCardViewer />
       </HomePanel>
       <Parallax imgPath="umbrella-tree-wide.webp" />

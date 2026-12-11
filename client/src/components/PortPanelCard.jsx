@@ -32,16 +32,14 @@ const HoverTextStyledDiv = styled.div`
   z-index: 5;
   opacity: 0;
   background-color: transparent;
-  transition:
-    opacity 0.2s ease,
-    background-color 0.2s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
 
   display: flex;
   justify-content: center;
 `;
 
 export default function PortPanelCard(props) {
-  const defaultImage = "portfolioItems/marvin-meyer-SYTO3xs06fU-unsplash.jpg";
+  const defaultImage = "portfolioItems/marvin-meyer-SYTO3xs06fU-unsplash.webp";
 
   // Image source
   const { loading, error, image } = useImage(
@@ -70,6 +68,8 @@ export default function PortPanelCard(props) {
     >
       <StyledDiv className="port-panel-card">
         <img
+          loading="lazy"
+          decoding="async"
           src={image}
           alt={imageAlt}
           style={{

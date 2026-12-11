@@ -105,7 +105,12 @@ export default function BVEPage() {
           <br />
         </div>
         <div className="port-page-section-content-center">
-          <img src={PackMLStates} alt="PackML Standard State Diagram"></img>
+          <img
+            loading="lazy"
+            decoding="async"
+            src={PackMLStates}
+            alt="PackML Standard State Diagram"
+          ></img>
           <figcaption>PackML Standard State Diagram</figcaption>
           <figcaption style={{ display: "none" }}>
             Source:
@@ -189,6 +194,8 @@ export default function BVEPage() {
         </div>
         <div className="port-page-section-content-center">
           <img
+            loading="lazy"
+            decoding="async"
             src={Jira}
             alt="Sample Jira kanban board populated with issues"
           ></img>

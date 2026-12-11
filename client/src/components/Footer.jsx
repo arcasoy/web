@@ -34,6 +34,8 @@ export default function Footer() {
   return (
     <HomePanel>
       <img
+        loading="lazy"
+        decoding="async"
         src={logo}
         alt="Alex Arcasoy AA monogram"
         style={{

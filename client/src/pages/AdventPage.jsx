@@ -8,7 +8,7 @@ import PortPagePanel from "../components/PortPagePanel";
 import AdventLogo from "../assets/images/portfolioItems/Advent/AdventLockup.png";
 import CellVideo from "../assets/images/portfolioItems/Advent/advent-cell.mp4";
 import CellPoster from "../assets/images/portfolioItems/Advent/advent-cell-poster.jpg";
-import VacuumChuck from "../assets/images/portfolioItems/Advent/vacuum-chuck.jpg";
+import VacuumChuck from "../assets/images/portfolioItems/Advent/vacuum-chuck.webp";
 import VacuumChuckWelder from "../assets/images/portfolioItems/Advent/vacuum-chuck-welder.jpg";
 
 const figureRow = {
@@ -95,10 +95,10 @@ export default function AdventPage() {
         <div className="port-page-section-content-offset">
           <p>
             Advent Technologies develops hydrogen fuel cells. As an Automation
-            Engineer, I programmed the production robotic cell that
-            manufactures fuel cell components, writing the robot code in
-            Epson's SPEL+ language. I also designed and built machinery to
-            improve the manufacturing process.
+            Engineer, I programmed the production robotic cell that manufactures
+            fuel cell components, writing the robot code in Epson's SPEL+
+            language. I also designed and built machinery to improve the
+            manufacturing process.
           </p>
           <figure style={{ ...figure, marginTop: "1.5rem" }}>
             <video
@@ -112,7 +112,9 @@ export default function AdventPage() {
             >
               <source src={CellVideo} type="video/mp4" />
             </video>
-            <figcaption>The cell running, with its two Epson SCARA robots</figcaption>
+            <figcaption>
+              The cell running, with its two Epson SCARA robots
+            </figcaption>
           </figure>
         </div>
       </PortPagePanel>
@@ -163,6 +165,8 @@ export default function AdventPage() {
           <div style={figureRow}>
             <figure style={figure}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={VacuumChuck}
                 alt="Machined aluminum dual-chamber vacuum chuck"
                 style={figureImg}
@@ -171,11 +175,15 @@ export default function AdventPage() {
             </figure>
             <figure style={figure}>
               <img
+                loading="lazy"
+                decoding="async"
                 src={VacuumChuckWelder}
                 alt="Vacuum chuck clamped beneath the ultrasonic welding horn"
                 style={figureImg}
               />
-              <figcaption>The chuck installed in the ultrasonic welder</figcaption>
+              <figcaption>
+                The chuck installed in the ultrasonic welder
+              </figcaption>
             </figure>
           </div>
         </div>

@@ -96,7 +96,7 @@
       "SLA 3D Printing"
     ],
     "image": {
-      "src": "portfolioItems/NEUCapstone/Cannula  Transp.png",
+      "src": "portfolioItems/NEUCapstone/Cannula  Transp.webp",
       "alt": "Capstone project: N95 mask with integrated nasal cannula"
     },
     "path": "/neu-capstone"
@@ -110,7 +110,7 @@
       "DFMEA"
     ],
     "image": {
-      "src": "portfolioItems/HydrowFootStretcher/Final_FEA_edited-removebg-preview.png",
+      "src": "portfolioItems/HydrowFootStretcher/Final_FEA_edited-removebg-preview.webp",
       "alt": "Foot Stretcher Finite Element Analysis"
     },
     "path": "/foot-stretcher"

@@ -66,7 +66,13 @@ export default function BVEPage() {
       </PortPagePanel>
       {/* Image panel */}
       <PortPagePanel>
-        <img className="image-panel-img" src={AALogo} alt="Alex's Logo"></img>
+        <img
+          loading="lazy"
+          decoding="async"
+          className="image-panel-img"
+          src={AALogo}
+          alt="Alex's Logo"
+        ></img>
       </PortPagePanel>
       {/* Purpose panel */}
       <PortPagePanel mode="off-white">
@@ -118,6 +124,8 @@ export default function BVEPage() {
           </p>
 
           <img
+            loading="lazy"
+            decoding="async"
             src={PortProjectsJSON}
             alt="Data format for portfolio card components"
           ></img>
@@ -174,6 +182,8 @@ export default function BVEPage() {
             fire an email using SES from mail@alexarcasoy.com
           </p>
           <img
+            loading="lazy"
+            decoding="async"
             src={ContactFormAWS}
             alt="AWS architecture for contact form"
           ></img>
@@ -186,11 +196,13 @@ export default function BVEPage() {
             through AWS's RDS, S3, SES contact lists, and others.
             <br /> <br />
             To speed up launch, I decided to save the data in S3 as objects
-            straight from the API call. On the API Gateway trigger,
-            Lambda processes the body of the message and calls PutObject on the
-            stay updated bucket to log the new email, shown below.
+            straight from the API call. On the API Gateway trigger, Lambda
+            processes the body of the message and calls PutObject on the stay
+            updated bucket to log the new email, shown below.
           </p>
           <img
+            loading="lazy"
+            decoding="async"
             src={StayUpdatedAWS}
             alt="AWS architectrure for stay updated feature"
           ></img>

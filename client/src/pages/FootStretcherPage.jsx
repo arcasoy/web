@@ -6,13 +6,13 @@ import PortPagePanel from "../components/PortPagePanel";
 
 // Import assets
 import FootStretcherImg from "../assets/images/portfolioItems/HydrowFootStretcher/Footstretcher.png";
-import HydrowWithArrows from "../assets/images/portfolioItems/HydrowFootStretcher/Hydrow-Busy-Body-Arrows.png";
+import HydrowWithArrows from "../assets/images/portfolioItems/HydrowFootStretcher/Hydrow-Busy-Body-Arrows.webp";
 import FEAFinalIso from "../assets/images/portfolioItems/HydrowFootStretcher/Final FEA_edited.jpg";
 import FEAOrigIso from "../assets/images/portfolioItems/HydrowFootStretcher/original FEA.png";
-import suspendedWeight from "../assets/images/portfolioItems/HydrowFootStretcher/suspendedweight_edited.jpg";
+import suspendedWeight from "../assets/images/portfolioItems/HydrowFootStretcher/suspendedweight_edited.webp";
 import suspendWeightTop from "../assets/images/portfolioItems/HydrowFootStretcher/suspend weight top down.png";
 import pressModSketch from "../assets/images/portfolioItems/HydrowFootStretcher/hydraulic press.png";
-import pressMore from "../assets/images/portfolioItems/HydrowFootStretcher/press more.jpg";
+import pressMore from "../assets/images/portfolioItems/HydrowFootStretcher/press more.webp";
 import FEAFinalBottom from "../assets/images/portfolioItems/HydrowFootStretcher/bottom final fea_edited.jpg";
 
 export default function FootStretcherPage() {
@@ -99,6 +99,8 @@ export default function FootStretcherPage() {
       <PortPagePanel>
         <div className="port-page-section-content-center">
           <img
+            loading="lazy"
+            decoding="async"
             src={HydrowWithArrows}
             alt="Hydrow rower with arrows pointing to the foot stretchers"
             style={{ maxWidth: "50%" }}
@@ -137,6 +139,8 @@ export default function FootStretcherPage() {
               }}
             >
               <img
+                loading="lazy"
+                decoding="async"
                 src={FEAOrigIso}
                 alt="Isometric view of original design FEA simulation"
               ></img>
@@ -153,6 +157,8 @@ export default function FootStretcherPage() {
               }}
             >
               <img
+                loading="lazy"
+                decoding="async"
                 src={FEAFinalIso}
                 alt="Isometric view of final design FEA simulation"
               ></img>
@@ -191,6 +197,8 @@ export default function FootStretcherPage() {
               }}
             >
               <img
+                loading="lazy"
+                decoding="async"
                 src={suspendedWeight}
                 alt="Whiteboard sketch of suspended weight fixture for loading"
               ></img>
@@ -207,6 +215,8 @@ export default function FootStretcherPage() {
               }}
             >
               <img
+                loading="lazy"
+                decoding="async"
                 src={suspendWeightTop}
                 alt="Digital sketch of smith machine modification for loading"
               ></img>
@@ -223,6 +233,8 @@ export default function FootStretcherPage() {
               }}
             >
               <img
+                loading="lazy"
+                decoding="async"
                 src={pressModSketch}
                 alt="Hand sketch of hydraulic press modification"
               ></img>
@@ -238,6 +250,8 @@ export default function FootStretcherPage() {
             and a Hydrow.
           </p>
           <img
+            loading="lazy"
+            decoding="async"
             src={pressMore}
             alt="Modified hydraulic press fixture with laptops for data collection"
           ></img>
@@ -280,7 +294,12 @@ export default function FootStretcherPage() {
                 flex: "1 1 0",
               }}
             >
-              <img src={FEAFinalIso} alt="Isometric view of final design"></img>
+              <img
+                loading="lazy"
+                decoding="async"
+                src={FEAFinalIso}
+                alt="Isometric view of final design"
+              ></img>
               <figcaption>
                 <h6>Final Design Isometric View</h6>
               </figcaption>
@@ -294,7 +313,12 @@ export default function FootStretcherPage() {
                 flex: "1 1 0",
               }}
             >
-              <img src={FEAFinalBottom} alt="Bottom view of final design"></img>
+              <img
+                loading="lazy"
+                decoding="async"
+                src={FEAFinalBottom}
+                alt="Bottom view of final design"
+              ></img>
               <figcaption>
                 <h6>Final Design Bottom View</h6>
               </figcaption>
