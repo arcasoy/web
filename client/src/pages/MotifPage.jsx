@@ -91,7 +91,7 @@ const groups = [
       {
         title: "Other Features",
         paragraphs: [
-          "I built many other features on Motif Review, including box selection and frames.",
+          "I built many other features on Motif Review, including rich-text comments, org and project invites, a progressive grid, box selection, and frames.",
         ],
       },
     ],
